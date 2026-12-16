@@ -1,0 +1,24 @@
+# Production sur le VPS (/opt/portfolio/app). Aucun port publié : le proxy commun /opt/edge assure le HTTPS et
+# joint le site par le réseau Docker « edge » (alias portfolio-web).
+name: portfolio
+services:
+  web:
+    build: .
+    image: portfolio-web:prod
+    networks:
+      edge:
+        aliases: [portfolio-web]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 30s
+      retries: 3
+    read_only: true
+    tmpfs: [/data, /config]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    restart: unless-stopped
+
+networks:
+  edge:
+    external: true
+    name: edge

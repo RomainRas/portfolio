@@ -1,0 +1,9 @@
+# Portfolio : /opt/portfolio/app (conteneur web, réseau edge, alias portfolio-web).
+# Copié dans /opt/edge/sites/ par scripts/server/deploy.sh.
+rascleromain.fr {
+	reverse_proxy portfolio-web:8080
+}
+
+www.rascleromain.fr {
+	redir https://rascleromain.fr{uri} permanent
+}
