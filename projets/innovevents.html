@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Innov'Events — Romain Rascle</title>
+    <meta name="description" content="Innov&#x27;Events : application complète de gestion d&#x27;une agence événementielle, de la demande de devis à l&#x27;application mobile, testée et déployée automatiquement." />
+    <meta name="theme-color" content="#0b0c0b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="nav">
+      <a class="brand" href="/" aria-label="Romain Rascle, accueil">
+        <span class="brand-mark" aria-hidden="true">RR</span>
+        <span class="brand-name">Romain Rascle</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="/#parcours">Parcours</a></li>
+          <li><a href="/#realisations" aria-current="page">Réalisations</a></li>
+          <li><a href="/#stack">Outils</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Ouvert aux projets et à l'alternance</p>
+    </header>
+
+    <main id="contenu">
+      <section class="case-hero" aria-labelledby="case-title">
+        <a class="back" href="/#realisations"><span aria-hidden="true">←</span> Toutes les réalisations</a>
+        <p class="tag">Application</p>
+        <h1 id="case-title" class="case-title">Innov'Events</h1>
+        <p class="case-lede">L'outil de gestion d'une agence événementielle, de la demande de devis du visiteur jusqu'à l'application mobile de l'équipe : conçu, testé et déployé de bout en bout.</p>
+        <dl class="case-meta">
+        <div><dt>Rôle</dt><dd>Conception, développement, déploiement</dd></div>
+        <div><dt>Contexte</dt><dd>Examen du titre Concepteur Développeur d'Applications</dd></div>
+        <div><dt>Année</dt><dd>2026</dd></div>
+        <div><dt>Technos</dt><dd>Vue 3, PHP 8.4, MySQL, MongoDB, Docker</dd></div>
+        </dl>
+        <p class="cta">
+          <a class="button primary" href="https://innovevents.rascleromain.fr" target="_blank" rel="noopener">Voir le site<span class="sr-only"> (nouvel onglet)</span></a>
+          <a class="button ghost" href="https://github.com/RomainRas/innovevents-manager" target="_blank" rel="noopener">Code source<span class="sr-only"> (nouvel onglet)</span></a>
+        </p>
+      </section>
+
+      <div class="case-art-wrap">
+        <div class="art case-art art-devis" aria-hidden="true">
+              <svg viewBox="0 0 240 120">
+                <rect class="doc" x="70" y="14" width="100" height="92" rx="4" />
+                <line class="ln" x1="84" y1="34" x2="150" y2="34" />
+                <line class="ln" x1="84" y1="46" x2="140" y2="46" />
+                <line class="ln" x1="84" y1="58" x2="146" y2="58" />
+                <rect class="stamp s1" x="84" y="72" width="72" height="20" rx="3" />
+                <text class="stamp-t s1" x="120" y="86">BROUILLON</text>
+                <rect class="stamp s2" x="84" y="72" width="72" height="20" rx="3" />
+                <text class="stamp-t s2" x="120" y="86">ENVOYÉ</text>
+                <rect class="stamp s3" x="84" y="72" width="72" height="20" rx="3" />
+                <text class="stamp-t s3" x="120" y="86">ACCEPTÉ ✓</text>
+              </svg>
+            </div>
+      </div>
+
+      <section class="case-body" aria-label="Le projet en détail">
+        <h2>Le besoin</h2>
+        <div>
+          <p>Innov'Events est une agence événementielle (fictive) qui travaille avec un fichier Excel, des documents Word et un agenda partagé. Un devis envoyé avec une mauvaise adresse de facturation a failli lui coûter un gros contrat.</p>
+          <p>Il lui fallait une seule source de vérité : des demandes de devis jusqu'à la réponse du client, avec un espace pour chaque rôle et une application mobile pour l'équipe sur le terrain.</p>
+        </div>
+        <h2>Ce que j'ai fait</h2>
+        <div>
+          <ul>
+            <li>Le site public : événements, avis validés, contact et demande de devis.</li>
+            <li>Le parcours commercial complet : qualification des prospects, conversion en client, événement, prestations et calcul HT/TVA/TTC, devis PDF envoyé par courriel, réponse du client (accepter, refuser, demander une modification).</li>
+            <li>Les espaces client, employé et administratrice : tableau de bord, notes, tâches, modération des avis, gestion des comptes, journal des actions.</li>
+            <li>Une application mobile installable (PWA) : événements à venir, appel, courriel et itinéraire en un geste, note rapide, consultation hors ligne.</li>
+            <li>La conception : exigences, diagrammes, MCD, charte graphique, maquettes de tous les écrans.</li>
+          </ul>
+        </div>
+        <h2>Mes choix techniques</h2>
+        <div>
+          <dl class="choices">
+            <div><dt>PHP natif organisé en couches</dt><dd>Plutôt qu'un framework, pour maîtriser moi-même le routage, la validation, l'authentification et les droits.</dd></div>
+            <div><dt>Un compte MySQL par fonctionnalité</dt><dd>Chaque partie de l'application n'a accès qu'aux tables dont elle a besoin : une faille reste cantonnée.</dd></div>
+            <div><dt>MongoDB pour le journal</dt><dd>Chaque action sensible est tracée ; les journaux de connexion sont supprimés automatiquement au bout d'un an (RGPD).</dd></div>
+            <div><dt>Une PWA plutôt qu'une application native</dt><dd>Installable sur Android comme sur iPhone sans magasin d'applications, et servie par son propre conteneur Docker.</dd></div>
+            <div><dt>Docker, Caddy et GitHub Actions</dt><dd>Chaque envoi sur main lance les contrôles, puis déploie automatiquement sur mon serveur, en HTTPS.</dd></div>
+          </dl>
+        </div>
+        <h2>La sécurité</h2>
+        <div>
+          <ul>
+            <li>Requêtes préparées, jeton CSRF sur chaque écriture, politique de sécurité du contenu stricte.</li>
+            <li>Mots de passe hachés (bcrypt), sessions protégées, tentatives de connexion limitées.</li>
+            <li>Contrôle des droits côté serveur pour chaque action, cloisonnement entre clients.</li>
+          </ul>
+        </div>
+        <h2>En chiffres</h2>
+        <div>
+          <dl class="case-stats">
+            <div><dt>31/31</dt><dd>suites de tests au vert</dd></div>
+            <div><dt>79</dt><dd>tests unitaires (PHPUnit et Vitest)</dd></div>
+            <div><dt>93 %</dt><dd>du code PHP couvert par les tests</dd></div>
+            <div><dt>46</dt><dd>écrans maquettés, site et mobile</dd></div>
+          </dl>
+        </div>
+        <h2>Ce que j'en retiens</h2>
+        <div>
+          <p>Le plus formateur n'a pas été d'écrire les fonctionnalités, mais de tout faire tenir ensemble : la sécurité, les tests, le déploiement et la documentation. Une fonctionnalité n'était terminée pour moi qu'une fois testée, documentée et en ligne.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Captures d'écran">
+        <figure class="shot wide">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/innovevents/accueil.webp" alt="Page d&#x27;accueil d&#x27;Innov&#x27;Events" loading="lazy" /></div>
+          <figcaption>L'accueil public, en style affiche.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/innovevents/preparation-devis.webp" alt="Préparation d&#x27;un devis par l&#x27;administratrice" loading="lazy" /></div>
+          <figcaption>La préparation du devis : prestations et calcul automatique.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/innovevents/tableau-de-bord.webp" alt="Tableau de bord de l&#x27;administratrice" loading="lazy" /></div>
+          <figcaption>Le tableau de bord de l'administratrice.</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/innovevents/espace-client.webp" alt="Espace client" loading="lazy" /></div>
+          <figcaption>L'espace client : événements, devis et avis.</figcaption>
+        </figure>
+        <figure class="shot phone">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/innovevents/mobile-evenements.webp" alt="Application mobile : événements à venir" loading="lazy" /></div>
+          <figcaption>L'application mobile : événements à venir.</figcaption>
+        </figure>
+        <figure class="shot phone">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/innovevents/mobile-fiche-client.webp" alt="Application mobile : fiche client" loading="lazy" /></div>
+          <figcaption>Fiche client : appel, courriel, itinéraire.</figcaption>
+        </figure>
+      </section>
+
+      <a class="next" href="/projets/ressort.html"><span>Projet suivant</span><strong>Ressort →</strong></a>
+    </main>
+
+    <footer class="footer">
+      <p><a href="mailto:contact@rascleromain.fr">contact@rascleromain.fr</a> · <a href="https://github.com/RomainRas" target="_blank" rel="noopener">GitHub</a></p>
+      <p>© 2026 Romain Rascle</p>
+    </footer>
+
+    <script type="module" src="/src/case.js"></script>
+  </body>
+</html>

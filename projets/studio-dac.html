@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio DAC — Romain Rascle</title>
+    <meta name="description" content="Studio DAC : site vitrine d&#x27;un studio d&#x27;architecture et de paysage, avec un outil d&#x27;administration pour composer les pages des projets." />
+    <meta name="theme-color" content="#0b0c0b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="nav">
+      <a class="brand" href="/" aria-label="Romain Rascle, accueil">
+        <span class="brand-mark" aria-hidden="true">RR</span>
+        <span class="brand-name">Romain Rascle</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="/#parcours">Parcours</a></li>
+          <li><a href="/#realisations" aria-current="page">Réalisations</a></li>
+          <li><a href="/#stack">Outils</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Ouvert aux projets et à l'alternance</p>
+    </header>
+
+    <main id="contenu">
+      <section class="case-hero" aria-labelledby="case-title">
+        <a class="back" href="/#realisations"><span aria-hidden="true">←</span> Toutes les réalisations</a>
+        <p class="tag">Site client</p>
+        <h1 id="case-title" class="case-title">Studio DAC</h1>
+        <p class="case-lede">Le site d'un studio d'architecture et de paysage : une vitrine sobre qui laisse toute la place aux projets, et un outil pour que le studio les publie lui-même.</p>
+        <dl class="case-meta">
+        <div><dt>Rôle</dt><dd>Cadrage, direction artistique, développement</dd></div>
+        <div><dt>Contexte</dt><dd>Projet client</dd></div>
+        <div><dt>Année</dt><dd>2026</dd></div>
+        <div><dt>Technos</dt><dd>HTML, CSS, JavaScript, PHP</dd></div>
+        </dl>
+        <p class="cta"><span class="soon">Mise en ligne à venir</span></p>
+      </section>
+
+      <div class="case-art-wrap">
+        <div class="art case-art art-plan" aria-hidden="true">
+              <svg viewBox="0 0 240 120">
+                <path class="wall" d="M40 20 H200 V100 H40 Z M120 20 V64 M120 80 V100 M40 60 H92 M108 60 H120" />
+                <path class="door" d="M92 60 A16 16 0 0 1 108 44" />
+                <circle class="tree t1" cx="166" cy="48" r="10" />
+                <circle class="tree t2" cx="182" cy="78" r="7" />
+                <circle class="tree t3" cx="150" cy="82" r="6" />
+              </svg>
+            </div>
+      </div>
+
+      <section class="case-body" aria-label="Le projet en détail">
+        <h2>Le besoin</h2>
+        <div>
+          <p>Le studio voulait un site à son image : calme, précis, centré sur les photos de ses réalisations, et qu'il puisse mettre à jour sans faire appel à un développeur.</p>
+        </div>
+        <h2>Ce que j'ai fait</h2>
+        <div>
+          <ul>
+            <li>Le cadrage avec le client : questionnaire avant le premier rendez-vous, inspirations, direction artistique, maquettes.</li>
+            <li>Le site : introduction animée autour du logo, accueil en plein écran, projets filtrables (architecture, paysage), fiche de chaque projet, page « Studio & approche », contact.</li>
+            <li>Un outil d'administration en PHP pour composer les pages des projets, avec des mises en page prêtes à l'emploi et un aperçu.</li>
+            <li>Le référencement de base : plan du site, fichier robots, titres et descriptions.</li>
+          </ul>
+        </div>
+        <h2>Mes choix techniques</h2>
+        <div>
+          <dl class="choices">
+            <div><dt>Sans framework</dt><dd>HTML, CSS et JavaScript : un site léger et rapide, simple à héberger.</dd></div>
+            <div><dt>Un outil sur mesure</dt><dd>Plutôt qu'un CMS complet, un éditeur limité à ce dont le studio a besoin : impossible de casser la mise en page.</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Captures d'écran">
+        <figure class="shot wide">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/studio-dac/accueil.webp" alt="Accueil du site Studio DAC" loading="lazy" /></div>
+          <figcaption>L'accueil : un projet en plein écran.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/studio-dac/projets.webp" alt="Page des projets de Studio DAC" loading="lazy" /></div>
+          <figcaption>Les projets, filtrables par discipline.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/studio-dac/introduction.webp" alt="Introduction animée avec le logo du studio" loading="lazy" /></div>
+          <figcaption>L'introduction animée autour du logo.</figcaption>
+        </figure>
+      </section>
+
+      <a class="next" href="/projets/luch-vintage.html"><span>Projet suivant</span><strong>Luch Vintage →</strong></a>
+    </main>
+
+    <footer class="footer">
+      <p><a href="mailto:contact@rascleromain.fr">contact@rascleromain.fr</a> · <a href="https://github.com/RomainRas" target="_blank" rel="noopener">GitHub</a></p>
+      <p>© 2026 Romain Rascle</p>
+    </footer>
+
+    <script type="module" src="/src/case.js"></script>
+  </body>
+</html>

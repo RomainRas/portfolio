@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ressort — Romain Rascle</title>
+    <meta name="description" content="Ressort : application personnelle de rééducation du tendon d&#x27;Achille et de suivi sportif, installable sur iPhone." />
+    <meta name="theme-color" content="#0b0c0b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="nav">
+      <a class="brand" href="/" aria-label="Romain Rascle, accueil">
+        <span class="brand-mark" aria-hidden="true">RR</span>
+        <span class="brand-name">Romain Rascle</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="/#parcours">Parcours</a></li>
+          <li><a href="/#realisations" aria-current="page">Réalisations</a></li>
+          <li><a href="/#stack">Outils</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Ouvert aux projets et à l'alternance</p>
+    </header>
+
+    <main id="contenu">
+      <section class="case-hero" aria-labelledby="case-title">
+        <a class="back" href="/#realisations"><span aria-hidden="true">←</span> Toutes les réalisations</a>
+        <p class="tag">PWA</p>
+        <h1 id="case-title" class="case-title">Ressort</h1>
+        <p class="case-lede">Une application de rééducation du tendon d'Achille et de préparation physique, installable sur l'écran d'accueil de l'iPhone.</p>
+        <dl class="case-meta">
+        <div><dt>Rôle</dt><dd>Conception, développement, hébergement</dd></div>
+        <div><dt>Contexte</dt><dd>Projet personnel</dd></div>
+        <div><dt>Année</dt><dd>2026</dd></div>
+        <div><dt>Technos</dt><dd>React 19, TypeScript, Fastify, PostgreSQL</dd></div>
+        </dl>
+        <p class="cta">
+          <a class="button primary" href="https://ressort.rascleromain.fr" target="_blank" rel="noopener">Voir l'application<span class="sr-only"> (nouvel onglet)</span></a>
+        </p>
+      </section>
+
+      <div class="case-art-wrap">
+        <div class="art case-art art-ressort" aria-hidden="true">
+              <svg viewBox="0 0 240 120">
+                <circle class="ring-bg" cx="62" cy="60" r="34" />
+                <circle class="ring" cx="62" cy="60" r="34" />
+                <text class="ring-t" x="62" y="65">0:45</text>
+                <polyline class="curve" points="118,96 140,88 158,90 176,72 196,64 218,40" />
+                <circle class="curve-dot" cx="218" cy="40" r="4" />
+                <line class="axis" x1="114" y1="100" x2="224" y2="100" />
+              </svg>
+            </div>
+      </div>
+
+      <section class="case-body" aria-label="Le projet en détail">
+        <h2>Le besoin</h2>
+        <div>
+          <p>Une rééducation du tendon d'Achille demande des séances précises, un suivi de la douleur et de la charge semaine après semaine, et des données faciles à montrer au kinésithérapeute.</p>
+          <p>Ressort complète ce suivi : l'application ne pose aucun diagnostic et ne prescrit aucun traitement.</p>
+        </div>
+        <h2>Ce que j'ai fait</h2>
+        <div>
+          <ul>
+            <li>La séance du jour, préparée selon la phase de rééducation, la douleur et l'activité de la semaine.</li>
+            <li>Des chronos guidés à la voix, en français, avec une alerte 10 secondes avant la fin et un mode silencieux.</li>
+            <li>Un rapport pour le kiné : douleur, tests et charge semaine par semaine, imprimable en PDF.</li>
+            <li>Un résumé de les données à copier dans un assistant d'IA, sans aucun envoi automatique.</li>
+            <li>Des comptes sur invitation et une sauvegarde quotidienne, copiée hors du serveur.</li>
+          </ul>
+        </div>
+        <h2>Mes choix techniques</h2>
+        <div>
+          <dl class="choices">
+            <div><dt>React 19 et TypeScript, en PWA</dt><dd>Installable sur l'iPhone sans App Store, avec une interface pensée pour le téléphone.</dd></div>
+            <div><dt>API Fastify en TypeScript</dt><dd>Les règles de rééducation (phases, seuils, progression) sont des fonctions pures, testées à part.</dd></div>
+            <div><dt>PostgreSQL et migrations versionnées</dt><dd>Le schéma évolue par des scripts SQL appliqués automatiquement au démarrage.</dd></div>
+            <div><dt>Sur mon serveur</dt><dd>Docker Compose derrière le proxy commun, en HTTPS, déployé par un script.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <p class="note">Ressort contient des données de santé : l'application est privée et accessible uniquement sur invitation.</p>
+      <a class="next" href="/projets/studio-dac.html"><span>Projet suivant</span><strong>Studio DAC →</strong></a>
+    </main>
+
+    <footer class="footer">
+      <p><a href="mailto:contact@rascleromain.fr">contact@rascleromain.fr</a> · <a href="https://github.com/RomainRas" target="_blank" rel="noopener">GitHub</a></p>
+      <p>© 2026 Romain Rascle</p>
+    </footer>
+
+    <script type="module" src="/src/case.js"></script>
+  </body>
+</html>

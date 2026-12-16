@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luch Vintage — Romain Rascle</title>
+    <meta name="description" content="Luch Vintage : boutique en ligne de vêtements vintage chinés, en Symfony puis en Vue." />
+    <meta name="theme-color" content="#0b0c0b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="nav">
+      <a class="brand" href="/" aria-label="Romain Rascle, accueil">
+        <span class="brand-mark" aria-hidden="true">RR</span>
+        <span class="brand-name">Romain Rascle</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="/#parcours">Parcours</a></li>
+          <li><a href="/#realisations" aria-current="page">Réalisations</a></li>
+          <li><a href="/#stack">Outils</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Ouvert aux projets et à l'alternance</p>
+    </header>
+
+    <main id="contenu">
+      <section class="case-hero" aria-labelledby="case-title">
+        <a class="back" href="/#realisations"><span aria-hidden="true">←</span> Toutes les réalisations</a>
+        <p class="tag">E-commerce</p>
+        <h1 id="case-title" class="case-title">Luch Vintage</h1>
+        <p class="case-lede">La boutique en ligne d'une marque de vêtements vintage chinés : mon premier vrai projet, construit en Symfony puis refait en Vue.</p>
+        <dl class="case-meta">
+        <div><dt>Rôle</dt><dd>Conception, développement</dd></div>
+        <div><dt>Contexte</dt><dd>Projet réel</dd></div>
+        <div><dt>Année</dt><dd>2025</dd></div>
+        <div><dt>Technos</dt><dd>Symfony, Vue 3, MySQL, Stripe</dd></div>
+        </dl>
+        <p class="cta">
+          <a class="button primary" href="https://luch-vintage.fr" target="_blank" rel="noopener">Voir la boutique<span class="sr-only"> (nouvel onglet)</span></a>
+        </p>
+      </section>
+
+      <div class="case-art-wrap">
+        <div class="art case-art art-cart" aria-hidden="true">
+              <svg viewBox="0 0 240 120">
+                <rect class="item i1" x="104" y="6" width="16" height="20" rx="2" />
+                <rect class="item i2" x="124" y="6" width="16" height="20" rx="2" />
+                <rect class="item i3" x="144" y="6" width="16" height="20" rx="2" />
+                <path class="cart" d="M60 40 H78 L92 88 H170 L184 52 H86" />
+                <circle class="wheel" cx="100" cy="100" r="6" />
+                <circle class="wheel" cx="160" cy="100" r="6" />
+              </svg>
+            </div>
+      </div>
+
+      <section class="case-body" aria-label="Le projet en détail">
+        <h2>Le besoin</h2>
+        <div>
+          <p>Chaque pièce est unique : la boutique devait mettre en valeur les photos, classer les vêtements par catégorie et permettre de commander et payer en ligne.</p>
+        </div>
+        <h2>Ce que j'ai fait</h2>
+        <div>
+          <ul>
+            <li>Une première version en Symfony : catalogue par catégories, panier, commandes, adresses et transporteurs, comptes clients, mot de passe oublié.</li>
+            <li>Le paiement en ligne avec Stripe.</li>
+            <li>Un back-office avec EasyAdmin pour gérer produits, catégories, commandes et utilisateurs.</li>
+            <li>Une nouvelle version en Vue 3 avec une API PHP : interface plus moderne et ajout d'articles depuis l'administration, avec envoi des photos.</li>
+          </ul>
+        </div>
+        <h2>Mes choix techniques</h2>
+        <div>
+          <dl class="choices">
+            <div><dt>Symfony pour démarrer</dt><dd>Un cadre complet pour apprendre les bases solides : entités, contrôleurs, formulaires, sécurité.</dd></div>
+            <div><dt>Vue 3 pour la refonte</dt><dd>Une interface plus fluide et une séparation nette entre le site et son API.</dd></div>
+          </dl>
+        </div>
+        <h2>Ce que j'en retiens</h2>
+        <div>
+          <p>C'est le projet qui m'a fait passer des exercices aux vrais besoins : un client, des photos, des commandes. Le refaire en Vue m'a aussi appris à reprendre et améliorer un projet existant.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Captures d'écran">
+        <figure class="shot">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/luch-vintage/accueil.webp" alt="Accueil de la boutique Luch Vintage" loading="lazy" /></div>
+          <figcaption>L'accueil de la boutique.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/luch-vintage/categories.webp" alt="Catégories de la boutique Luch Vintage" loading="lazy" /></div>
+          <figcaption>Les catégories, mises en valeur par les photos.</figcaption>
+        </figure>
+      </section>
+
+      <a class="next" href="/projets/innovevents.html"><span>Projet suivant</span><strong>Innov'Events →</strong></a>
+    </main>
+
+    <footer class="footer">
+      <p><a href="mailto:contact@rascleromain.fr">contact@rascleromain.fr</a> · <a href="https://github.com/RomainRas" target="_blank" rel="noopener">GitHub</a></p>
+      <p>© 2026 Romain Rascle</p>
+    </footer>
+
+    <script type="module" src="/src/case.js"></script>
+  </body>
+</html>
