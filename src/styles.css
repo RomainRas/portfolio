@@ -767,85 +767,82 @@ blockquote {
 .footer p {
   margin: 0;
 }
-.link-button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--vert);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-/* ---------- Pipeline d'ouverture ---------- */
-.pipeline {
+/* ---------- Barre de commandes de la construction ---------- */
+.hud {
   position: fixed;
   left: 50%;
-  bottom: 18px;
-  z-index: 50;
+  bottom: 16px;
+  z-index: 60;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   width: max-content;
-  max-width: calc(100% - 24px);
-  padding: 8px 10px 8px 16px;
+  max-width: calc(100% - 20px);
+  padding: 7px 8px 7px 14px;
   transform: translateX(-50%);
   border: 1px solid var(--filet);
   border-radius: 12px;
-  background: rgba(18, 20, 18, 0.92);
+  background: rgba(18, 20, 18, 0.94);
   backdrop-filter: blur(10px);
-  font: 500 0.8rem/1 var(--mono);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  font: 500 0.78rem/1 var(--mono);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
 }
-.pipeline p {
+.hud p {
   margin: 0;
+  white-space: nowrap;
 }
-.pipeline-dots {
+.hud-dots {
   display: flex;
 }
-.pipeline-dots i {
+.hud-dots i {
   width: 10px;
   height: 10px;
   margin-left: -3px;
   border: 2px solid var(--carte);
   border-radius: 50%;
-  background: var(--corail);
-}
-.pipeline-dots i:nth-child(2) {
-  background: var(--ambre);
-}
-.pipeline-dots i:nth-child(3) {
-  background: var(--vert);
-}
-.pipeline-dots i:nth-child(4) {
   background: var(--cyan);
 }
-.pipeline-dots i:nth-child(5) {
+.hud-dots i:nth-child(2) {
+  background: var(--ambre);
+}
+.hud-dots i:nth-child(3) {
+  background: var(--bleu);
+}
+.hud-dots i:nth-child(4) {
   background: var(--violet);
 }
-.pipeline-step {
-  min-width: 15ch;
+.hud-dots i:nth-child(5) {
+  background: var(--corail);
 }
-.pipeline-progress {
-  width: 120px;
+.hud-dots i:nth-child(6) {
+  background: var(--vert);
+}
+.hud-count {
+  color: var(--gris);
+}
+.hud-count b {
+  color: var(--texte);
+  font-weight: 700;
+}
+.hud-step {
+  min-width: 22ch;
+}
+.hud-progress {
+  width: 110px;
   height: 3px;
   overflow: hidden;
   border-radius: 2px;
   background: var(--filet);
 }
-.pipeline-progress span {
+.hud-progress span {
   display: block;
   width: 0;
   height: 100%;
   background: var(--vert);
   transition: width 0.3s;
 }
-.pipeline-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 34px;
+.hud-btn {
+  min-height: 32px;
   padding: 6px 10px;
   border: 1px solid var(--filet);
   border-radius: 8px;
@@ -854,52 +851,145 @@ blockquote {
   font: inherit;
   cursor: pointer;
 }
-.pipeline-btn:hover {
+.hud-btn:hover {
   border-color: var(--vert);
 }
-.pipeline kbd {
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: var(--filet);
-  color: var(--gris);
-  font: inherit;
-  font-size: 0.7rem;
+.hud-btn[aria-pressed='true'] {
+  border-color: var(--vert);
+  color: var(--vert);
 }
-body:not(.is-building) [data-skip],
-body.is-building [data-replay].pipeline-btn {
+.hud-btn.skip {
+  background: var(--vert);
+  border-color: var(--vert);
+  color: var(--noir);
+  font-weight: 700;
+}
+/* Hors construction, seuls « Rejouer » et le son restent utiles. */
+.hud:not(.is-building) [data-action='play'],
+.hud:not(.is-building) [data-action='auto'],
+.hud:not(.is-building) [data-action='speed'],
+.hud:not(.is-building) .skip {
   display: none;
 }
 
-/* Pendant la construction : chaque bloc attend, puis apparaît encadré avec son étiquette. */
-body.is-building [data-build] {
-  opacity: 0;
-  transform: translateY(14px);
-}
-[data-build] {
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-body.is-building [data-build].is-built {
-  opacity: 1;
-  transform: none;
-}
-.frame {
-  position: absolute;
-  z-index: 40;
+/* ---------- Construction de la page ---------- */
+/* Curseurs des jobs et curseur de la souris, dessinés au-dessus de tout. */
+.agents-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  border: 1px solid var(--frame, var(--vert));
-  border-radius: 3px;
-  animation: frame-out 1.1s ease forwards;
 }
-.frame b {
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+/* Démarrage : écran noir, logo au centre. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--noir);
+}
+.boot span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--filet);
+  border-radius: 14px;
+  background: var(--carte-2);
+  color: var(--gris);
+  font: 900 26px/1 var(--titre);
+  font-stretch: 75%;
+}
+.boot p {
+  margin: 0;
+  color: var(--gris);
+  font: 500 0.85rem var(--mono);
+}
+.build-boot .boot {
+  display: flex;
+}
+
+/* Squelettes : un cadre bleu par bloc, avec ses dimensions. */
+.skeleton-layer {
   position: absolute;
-  left: -1px;
-  top: -20px;
-  padding: 2px 6px;
-  border-radius: 3px 3px 3px 0;
-  background: var(--frame, var(--vert));
+  top: 0;
+  left: 0;
+  z-index: 35;
+  width: 100%;
+  pointer-events: none;
+}
+.skel {
+  position: absolute;
+  border: 1px solid rgba(77, 184, 255, 0.6);
+  border-radius: 3px;
+  background: rgba(77, 184, 255, 0.05);
+  animation: skel-in 0.25s ease both;
+  transition: opacity 0.35s ease;
+}
+.skel b {
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  padding: 1px 5px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: var(--bleu);
   color: var(--noir);
-  font: 700 10px/1.3 var(--mono);
+  font: 700 9px/1.4 var(--mono);
   white-space: nowrap;
+}
+.skel.gone {
+  opacity: 0;
+}
+
+/* Blocs pas encore construits, puis posés par un job. */
+.bk-wait {
+  opacity: 0 !important;
+}
+.bk-in {
+  animation: bk-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.art.wipe svg {
+  animation: wipe 0.9s ease both;
+}
+
+/* Passes : police « machine à écrire », page en gris, animations à l'arrêt. */
+html.build-mono :is(.hero-word, .hero-name, .big-title, .card h3, .stats dt, .year, .stack li, .contact-title) {
+  font-family: var(--mono) !important;
+  font-stretch: 100% !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em;
+}
+html.build-mono .hero-word {
+  font-size: clamp(40px, 8vw, 120px);
+}
+html.build-mono :is(.big-title, .contact-title) {
+  font-size: clamp(34px, 5vw, 64px);
+}
+main,
+.nav,
+.footer {
+  transition: filter 1.2s ease;
+}
+html.build-gray :is(main, .nav, .footer) {
+  filter: grayscale(1) brightness(0.85);
+}
+html.build-still :is(.art *, .term-line, .caret, .status-dot) {
+  animation-play-state: paused !important;
+}
+html.building .particles {
+  opacity: 1;
 }
 
 /* Apparition au défilement, une fois la page construite. */
@@ -1010,13 +1100,24 @@ body.is-building [data-build].is-built {
     opacity: 0;
   }
 }
-@keyframes frame-out {
-  0%,
-  70% {
-    opacity: 1;
-  }
-  100% {
+@keyframes skel-in {
+  from {
     opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes bk-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -1054,9 +1155,17 @@ body.is-building [data-build].is-built {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
-  .pipeline-progress,
-  .pipeline-dots {
-    display: none;
+  .hud-progress,
+  .hud-dots,
+  .hud-count,
+  [data-action='auto'],
+  [data-action='sound'] {
+    display: none !important;
+  }
+  .hud-step {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

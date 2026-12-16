@@ -14,7 +14,7 @@
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <header class="nav" data-build="1">
+    <header class="nav">
       <a class="brand" href="#top" aria-label="Romain Rascle, retour en haut">
         <span class="brand-mark" aria-hidden="true">RR</span>
         <span class="brand-name">Romain Rascle</span>
@@ -33,9 +33,9 @@
     <main id="contenu">
       <!-- Accueil : mot géant en fond, présentation, illustration animée, « en ce moment » et chiffres clés. -->
       <section id="top" class="hero" aria-labelledby="hero-title">
-        <p class="hero-word" aria-hidden="true" data-build="1">DÉVELOPPEUR</p>
+        <p class="hero-word" aria-hidden="true">DÉVELOPPEUR</p>
 
-        <div class="hero-intro" data-build="2">
+        <div class="hero-intro">
           <p class="hello">Salut, moi c'est</p>
           <h1 id="hero-title" class="hero-name">Romain.</h1>
           <p class="role"><span class="role-square" aria-hidden="true"></span>Développeur full-stack · Concepteur Développeur d'Applications</p>
@@ -50,7 +50,7 @@
         </div>
 
         <!-- Illustration : un terminal qui déroule un déploiement, à la place d'une photo. -->
-        <figure class="hero-visual" data-build="3" aria-hidden="true">
+        <figure class="hero-visual" aria-hidden="true">
           <div class="orb">
             <div class="term">
               <p class="term-bar"><i></i><i></i><i></i><span>romain@vps:~</span></p>
@@ -64,7 +64,7 @@
           <figcaption class="orb-badge">Construit et déployé par moi</figcaption>
         </figure>
 
-        <aside class="now" data-build="3" aria-labelledby="now-title">
+        <aside class="now" aria-labelledby="now-title">
           <h2 id="now-title">En ce moment</h2>
           <ul>
             <li>
@@ -82,7 +82,7 @@
           </ul>
         </aside>
 
-        <dl class="stats" data-build="4">
+        <dl class="stats">
           <div><dt>3</dt><dd>applications en ligne</dd></div>
           <div><dt>31/31</dt><dd>suites de tests au vert sur Innov'Events</dd></div>
           <div><dt>1 VPS</dt><dd>que j'administre : Docker, CI/CD, HTTPS</dd></div>
@@ -90,7 +90,7 @@
       </section>
 
       <!-- Parcours : texte à gauche, frise à droite. -->
-      <section id="parcours" class="section about" aria-labelledby="parcours-title" data-build="5">
+      <section id="parcours" class="section about" aria-labelledby="parcours-title">
         <div class="about-text">
           <h2 id="parcours-title" class="big-title">Mon parcours</h2>
           <p>
@@ -113,9 +113,9 @@
 
       <!-- Réalisations : une carte par projet, avec une illustration animée qui raconte ce qu'il fait. -->
       <section id="realisations" class="section" aria-labelledby="realisations-title">
-        <h2 id="realisations-title" class="big-title" data-build="6">Mes réalisations</h2>
-        <p class="section-lede" data-build="6">Quatre projets réels, du site client à l'application complète.</p>
-        <ul class="cards" data-build="7">
+        <h2 id="realisations-title" class="big-title">Mes réalisations</h2>
+        <p class="section-lede">Quatre projets réels, du site client à l'application complète.</p>
+        <ul class="cards">
           <li class="card">
             <div class="art art-devis" aria-hidden="true">
               <svg viewBox="0 0 240 120">
@@ -206,7 +206,7 @@
       </section>
 
       <!-- Outils : par famille, l'outil principal en couleur. -->
-      <section id="stack" class="section" aria-labelledby="stack-title" data-build="8">
+      <section id="stack" class="section" aria-labelledby="stack-title">
         <h2 id="stack-title" class="big-title">Mes outils</h2>
         <dl class="stack">
           <div><dt>Interface</dt><dd><ul><li class="main">Vue 3</li><li>React</li><li>TypeScript</li><li>JavaScript</li><li>HTML / CSS</li></ul></dd></div>
@@ -218,7 +218,7 @@
       </section>
 
       <!-- Contact : mot géant en particules qui s'écartent autour de la souris. -->
-      <section id="contact" class="section contact" aria-labelledby="contact-title" data-build="9">
+      <section id="contact" class="section contact" aria-labelledby="contact-title">
         <canvas class="particles" aria-hidden="true"></canvas>
         <h2 id="contact-title" class="contact-title">Un projet, une alternance ?</h2>
         <p class="contact-lede">Écrivez-moi : je réponds rapidement, et un premier échange ne vous engage à rien.</p>
@@ -230,17 +230,25 @@
     </main>
 
     <footer class="footer">
-      <p>Ce site a été construit et déployé sous vos yeux par mon pipeline. <button type="button" class="link-button" data-replay>Le revoir</button></p>
+      <p>Ce site a été construit sous vos yeux par les jobs de mon pipeline. Appuyez sur R pour le revoir.</p>
       <p>© 2026 Romain Rascle</p>
     </footer>
 
-    <!-- Pipeline d'ouverture : barre en bas de l'écran, étapes et commandes. -->
-    <div class="pipeline" role="region" aria-label="Construction de la page">
-      <p class="pipeline-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
-      <p class="pipeline-step" aria-live="polite">Prêt</p>
-      <div class="pipeline-progress" aria-hidden="true"><span></span></div>
-      <button type="button" class="pipeline-btn" data-skip>Passer <kbd>Échap</kbd></button>
-      <button type="button" class="pipeline-btn" data-replay>Rejouer <kbd>R</kbd></button>
+    <!-- Logo du démarrage, au centre de l'écran noir. -->
+    <div class="boot" aria-hidden="true"><span>RR</span><p>git push origin main</p></div>
+
+    <!-- Barre de commandes de la construction : jobs, blocs, étape en cours, progression, commandes. -->
+    <div class="hud" role="region" aria-label="Construction de la page">
+      <p class="hud-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></p>
+      <p class="hud-count"><span>6 jobs</span> <b data-count>0</b>/<span data-total>0</span> blocs</p>
+      <div class="hud-progress" aria-hidden="true"><span></span></div>
+      <p class="hud-step" aria-live="polite">Prêt</p>
+      <button type="button" class="hud-btn" data-action="play" aria-pressed="false" title="Pause / reprendre (Espace)"><span>Pause</span></button>
+      <button type="button" class="hud-btn" data-action="auto" aria-pressed="true" title="Défilement automatique (A)">Auto</button>
+      <button type="button" class="hud-btn" data-action="speed" title="Vitesse (1, 2, 3)"><span>×1</span></button>
+      <button type="button" class="hud-btn" data-action="sound" aria-pressed="false" title="Son (M)">Son</button>
+      <button type="button" class="hud-btn" data-action="replay" title="Rejouer (R)">Rejouer</button>
+      <button type="button" class="hud-btn skip" data-action="skip" title="Passer (Échap)">Passer</button>
     </div>
 
     <script type="module" src="/src/main.js"></script>

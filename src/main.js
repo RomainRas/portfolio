@@ -1,12 +1,12 @@
-// Point d'entrée : styles, ouverture « pipeline », apparitions au défilement et particules du contact.
+// Point d'entrée : styles, particules du contact, construction de la page et apparitions au défilement.
 import './styles.css'
-import { initPipeline } from './pipeline.js'
 import { initParticles } from './particles.js'
+import { initBuild } from './build.js'
 
-/** Fait apparaître en douceur les cartes, la frise et les outils quand ils arrivent à l'écran. */
+/** Fait apparaître en douceur les cartes, la frise et les outils quand ils arrivent à l'écran (visites suivantes). */
 function initReveal() {
-  const items = document.querySelectorAll('.card, .timeline li, .stack > div')
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const items = document.querySelectorAll('.card, .timeline li, .stack > div')
   const observer = new IntersectionObserver(
     entries => {
       for (const entry of entries) {
@@ -25,6 +25,6 @@ function initReveal() {
   })
 }
 
+const particles = initParticles(document.querySelector('.particles'), 'PARLONS-EN')
 initReveal()
-initPipeline()
-initParticles(document.querySelector('.particles'), 'PARLONS-EN')
+initBuild({ particles })
