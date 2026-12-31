@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Déploie le dernier commit sur le VPS depuis Git Bash : bash scripts/deploy.sh
+# Déploiement de secours, à la main, depuis Git Bash : bash scripts/deploy.sh
+# En temps normal, GitHub Actions publie à chaque envoi sur main (.github/workflows/deploy.yml).
 # Seul le contenu commité part (git archive). Le dossier est remplacé en entier : aucun fichier obsolète ne reste.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,7 +14,7 @@ if ! git diff --quiet HEAD; then
 fi
 echo "Déploiement de $(git log -1 --format='%h %s')"
 
-git archive --format=tar HEAD | gzip | ssh -i "$KEY" -o BatchMode=yes "$HOST" '
+git archive --format=tar HEAD | gzip | ssh -i "$KEY" -o BatchMode=yes "$HOST" "export VERSION=$(git rev-parse HEAD)"'
   set -e
   rm -rf /opt/portfolio/app.new && mkdir -p /opt/portfolio/app.new
   tar -xzf - -C /opt/portfolio/app.new

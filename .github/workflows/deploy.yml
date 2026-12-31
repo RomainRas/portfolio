@@ -1,0 +1,61 @@
+# À chaque envoi sur main : vérifier que le site se construit, puis demander au VPS de publier main.
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploiement-${{ github.ref }}
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+
+  publier:
+    needs: construire
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://rascleromain.fr
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publier sur le VPS
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/cle"
+          ssh -T -i "$RUNNER_TEMP/cle" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 \
+            -o UserKnownHostsFile=deploy/known_hosts -o StrictHostKeyChecking=yes \
+            root@2.25.7.241 | tee "$RUNNER_TEMP/sortie"
+          rm -f "$RUNNER_TEMP/cle"
+          sed -n 's/^version=//p' "$RUNNER_TEMP/sortie" > "$RUNNER_TEMP/version"
+          grep -Eqx '[0-9a-f]{40}' "$RUNNER_TEMP/version"
+      - name: Vérifier la version en ligne
+        run: |
+          attendu=$(cat "$RUNNER_TEMP/version")
+          for _ in 1 2 3 4 5 6; do
+            enligne=$(curl -fsS -m 10 "https://rascleromain.fr/version.txt?$attendu" || true)
+            [ "$enligne" = "$attendu" ] && { echo "En ligne : $attendu"; exit 0; }
+            sleep 5
+          done
+          echo "Attendu $attendu, en ligne : $enligne" >&2
+          exit 1

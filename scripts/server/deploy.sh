@@ -1,5 +1,5 @@
 #!/bin/sh
-# Déploiement sur le VPS, lancé depuis /opt/portfolio/app par scripts/deploy.sh (ou par GitHub Actions).
+# Déploiement sur le VPS, lancé depuis /opt/portfolio/app par scripts/deploy.sh.
 # Idempotent : construit l'image, démarre le conteneur et branche le site sur le proxy commun.
 set -eu
 cd "$(dirname "$0")/../.."

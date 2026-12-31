@@ -5,7 +5,9 @@ WORKDIR /src
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npm run build
+# Le numéro du commit, lisible sur /version.txt, prouve quelle version est en ligne.
+ARG VERSION=inconnue
+RUN npm run build && echo "$VERSION" > dist/version.txt
 
 FROM caddy:2.10-alpine
 COPY docker/Caddyfile /etc/caddy/Caddyfile

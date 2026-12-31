@@ -3,7 +3,10 @@
 name: portfolio
 services:
   web:
-    build: .
+    build:
+      context: .
+      args:
+        VERSION: ${VERSION:-inconnue}
     image: portfolio-web:prod
     networks:
       edge:
