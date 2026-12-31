@@ -251,7 +251,7 @@ export function initBuild({ particles }) {
     agents?.hide()
     particles.show()
     setStep('deploy ✓ en ligne', 1)
-    countEl.textContent = blocks.length || countEl.textContent
+    countEl.textContent = totalEl.textContent = blocks.length
     paused = false
     updateButtons()
   }
