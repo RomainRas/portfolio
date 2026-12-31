@@ -1345,6 +1345,12 @@ html.building .particles {
   margin: 0 auto;
   padding: 24px var(--gouttiere) 40px;
 }
+/* Application pensée pour le téléphone : trois écrans par ligne. */
+@media (min-width: 900px) {
+  .gallery.phones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .shot {
   margin: 0;
 }
