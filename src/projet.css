@@ -1,0 +1,67 @@
+/* Page d'un projet : la même ambiance que l'accueil, au service du récit et des captures. */
+.entree { padding: 190px var(--bord) 70px; }
+.entree h1 { font-size: clamp(50px, 9vw, 150px); letter-spacing: -0.02em; text-transform: none; }
+.entree .mono { max-width: 37em; margin-top: 34px; font-size: clamp(18px, 1.5vw, 22px); }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+.bouton.creux { background: #37343f; }
+.bouton.creux:hover { background: #4c4857; }
+.affiche { height: min(56vw, 88svh); overflow: hidden; }
+.affiche img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fiche { display: flex; flex-wrap: wrap; gap: 34px 60px; justify-content: space-between; margin: 0; padding: 60px var(--bord); background: var(--carte); }
+.fiche dt { color: var(--turquoise); font: 500 16px/1.5 var(--mono); }
+.fiche dd { max-width: 15em; margin: 4px 0 0; font-size: 18px; font-weight: 500; line-height: 1.4; }
+
+.detail { display: grid; gap: 110px; padding: 140px var(--bord); }
+.partie { display: grid; grid-template-columns: 1fr 1.9fr; gap: 30px 60px; }
+.detail h2 { font-size: clamp(32px, 3.2vw, 46px); }
+.detail p + p { margin-top: 20px; }
+.detail p, .detail ul { max-width: 40em; font-size: 18px; }
+.detail li { position: relative; padding-left: 30px; }
+.detail li + li { margin-top: 16px; }
+.detail li::before { position: absolute; left: 0; top: 0.52em; width: 11px; height: 11px; background: var(--violet); content: ''; }
+.choix { display: grid; gap: 12px; margin: 0; }
+.choix > div { background: #241d41; }
+.choix dt { padding: 14px 26px; background: #420b7a; font-weight: 600; }
+.choix dd { margin: 0; padding: 20px 26px 24px; }
+.chiffres { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
+.chiffres div { padding: 30px 32px; background: #8f30ea; }
+.chiffres div:nth-child(2) { background: #0062d6; }
+.chiffres div:nth-child(3) { background: #0055ba; }
+.chiffres div:nth-child(4) { background: #6f24b8; }
+.chiffres dt { font-size: clamp(42px, 4.4vw, 66px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.chiffres dd { margin: 6px 0 0; }
+
+.galerie { display: grid; grid-template-columns: repeat(6, 1fr); gap: 40px; align-items: start; padding: 0 var(--bord) 130px; }
+.vue { grid-column: span 3; margin: 0; background: var(--carte); }
+.vue.large { grid-column: span 6; }
+.trois-tel .vue { grid-column: span 2; }
+.capture img { display: block; width: 100%; height: auto; }
+.vue.tel .capture { padding: 44px 24% 0; }
+.trois-tel .vue .capture { padding: 34px 34px 0; }
+.vue.tel img { border-radius: 20px; }
+.vue figcaption { padding: 22px 26px 26px; }
+.note { max-width: 46em; margin: -70px var(--bord) 130px; font: 500 17px/1.5 var(--mono); }
+
+.suivant { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; background: var(--violet); text-decoration: none; transition: background-color 0.3s; }
+.suivant:hover { background: #7d14e3; }
+.suivant .image { height: clamp(280px, 34vw, 560px); overflow: hidden; }
+.suivant img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--sortie); }
+.suivant:hover img { scale: 1.05; }
+.suivant .texte { display: flex; flex-direction: column; justify-content: center; padding: 40px clamp(24px, 5vw, 90px); font-size: 20px; }
+.suivant strong { font-size: clamp(40px, 5vw, 78px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; padding: 44px var(--bord); background: #0d0d0e; font: 500 18px/1.5 var(--mono); }
+
+@media (max-width: 900px) {
+  .entree { padding: 130px 24px 50px; }
+  .affiche { height: 66vw; }
+  .fiche { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-block: 44px; }
+  .detail { gap: 76px; padding-block: 90px; }
+  .partie { grid-template-columns: minmax(0, 1fr); }
+  .chiffres div { padding: 24px 20px; }
+  .galerie { gap: 28px; padding-bottom: 90px; }
+  .vue:nth-child(n) { grid-column: span 6; }
+  .vue.tel .capture:nth-child(n) { padding-inline: 15%; }
+  .note { margin-block: -40px 90px; }
+  .suivant { grid-template-columns: minmax(0, 1fr); }
+  .pied { padding-right: 96px; }
+}

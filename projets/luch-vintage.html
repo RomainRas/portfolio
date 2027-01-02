@@ -3,121 +3,105 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Luch Vintage — Romain Rascle</title>
+    <title>Luch Vintage, projet de Romain Rascle</title>
     <meta name="description" content="Luch Vintage : boutique en ligne de vêtements vintage chinés, en Symfony puis en Vue." />
-    <meta name="theme-color" content="#0b0c0b" />
+    <meta name="theme-color" content="#1a191d" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <header class="nav">
-      <a class="brand" href="/" aria-label="Romain Rascle, accueil">
-        <span class="brand-mark" aria-hidden="true">RR</span>
-        <span class="brand-name">Romain Rascle</span>
-      </a>
-      <nav aria-label="Navigation principale">
-        <ul>
-          <li><a href="/#parcours">Parcours</a></li>
-          <li><a href="/#realisations" aria-current="page">Réalisations</a></li>
-          <li><a href="/#stack">Outils</a></li>
-          <li><a href="/#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <p class="status"><span class="status-dot" aria-hidden="true"></span>Ouvert aux projets et à l'alternance</p>
+    <header class="barre">
+      <a class="logo" href="/#top" aria-label="Romain Rascle, accueil">romain<b>.</b>rascle</a>
+      <button class="ouvrir" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Menu</span></button>
+      <nav id="menu" aria-label="Navigation principale"><a href="/#top">accueil</a><a href="/#metier">métier</a><a href="/#projets" aria-current="true">projets</a><a href="/#parcours">parcours</a><a href="/#contact">contact</a></nav>
     </header>
 
     <main id="contenu">
-      <section class="case-hero" aria-labelledby="case-title">
-        <a class="back" href="/#realisations"><span aria-hidden="true">←</span> Toutes les réalisations</a>
-        <p class="tag">E-commerce</p>
-        <h1 id="case-title" class="case-title">Luch Vintage</h1>
-        <p class="case-lede">La boutique en ligne d'une marque de vêtements vintage chinés : mon premier vrai projet, construit en Symfony puis refait en Vue.</p>
-        <dl class="case-meta">
+      <section id="top" class="entree" aria-labelledby="titre">
+        <h1 id="titre">Luch Vintage</h1>
+        <p class="mono">La boutique en ligne d'une marque de vêtements vintage chinés&nbsp;: mon premier vrai projet, construit en Symfony puis refait en Vue.</p>
+        <p class="actions"><a class="bouton" href="https://luch-vintage.fr" target="_blank" rel="noopener">Voir la démonstration<span class="sr-only"> (nouvel onglet)</span></a></p>
+      </section>
+      <div class="affiche"><img src="/accueil/luchvintage.webp" width="1600" height="1000" alt="La boutique Luch Vintage sur un ordinateur portable et un téléphone" fetchpriority="high" /></div>
+      <dl class="fiche">
+        <div><dt>Type</dt><dd>E-commerce</dd></div>
         <div><dt>Rôle</dt><dd>Conception, développement</dd></div>
         <div><dt>Contexte</dt><dd>Projet réel</dd></div>
         <div><dt>Année</dt><dd>2025 – 2026</dd></div>
         <div><dt>Technos</dt><dd>Symfony et Stripe, puis Vue 3, PHP et MySQL</dd></div>
-        </dl>
-        <p class="cta">
-          <a class="button primary" href="https://luch-vintage.fr" target="_blank" rel="noopener">Voir la démonstration<span class="sr-only"> (nouvel onglet)</span></a>
-        </p>
-      </section>
+      </dl>
 
-      <div class="case-art-wrap">
-        <div class="art case-art art-cart" aria-hidden="true">
-              <svg viewBox="0 0 240 120">
-                <rect class="item i1" x="104" y="6" width="16" height="20" rx="2" />
-                <rect class="item i2" x="124" y="6" width="16" height="20" rx="2" />
-                <rect class="item i3" x="144" y="6" width="16" height="20" rx="2" />
-                <path class="cart" d="M60 40 H78 L92 88 H170 L184 52 H86" />
-                <circle class="wheel" cx="100" cy="100" r="6" />
-                <circle class="wheel" cx="160" cy="100" r="6" />
-              </svg>
-            </div>
-      </div>
-
-      <section class="case-body" aria-label="Le projet en détail">
-        <h2>Le besoin</h2>
-        <div>
-          <p>Chaque pièce est unique : la boutique devait mettre en valeur les photos, classer les vêtements par catégorie et permettre de commander et payer en ligne.</p>
+      <section class="detail" aria-label="Le projet en détail">
+        <div class="partie">
+          <h2>Le besoin</h2>
+          <div>
+          <p>Chaque pièce est unique&nbsp;: la boutique devait mettre en valeur les photos, classer les vêtements par catégorie et permettre de commander et payer en ligne.</p>
+          </div>
         </div>
-        <h2>Ce que j'ai fait</h2>
-        <div>
+        <div class="partie">
+          <h2>Ce que j'ai fait</h2>
+          <div>
           <ul>
-            <li>Une première version en Symfony : catalogue par catégories, panier, commandes, adresses et transporteurs, comptes clients, mot de passe oublié.</li>
+            <li>Une première version en Symfony&nbsp;: catalogue par catégories, panier, commandes, adresses et transporteurs, comptes clients, mot de passe oublié.</li>
             <li>Dans cette première version, le paiement en ligne avec Stripe.</li>
             <li>Toujours en Symfony, un back-office avec EasyAdmin pour gérer produits, catégories, commandes et utilisateurs.</li>
-            <li>Une nouvelle version en Vue 3 avec une API PHP : interface plus moderne et ajout d'articles depuis l'administration, avec envoi des photos.</li>
-            <li>Une démonstration de cette version, ouverte à tous : articles d'exemple, recherche, filtres, liste, panier et commande fictive. Rien n'y est vendu ni enregistré.</li>
+            <li>Une nouvelle version en Vue 3 avec une API PHP&nbsp;: interface plus moderne et ajout d'articles depuis l'administration, avec envoi des photos.</li>
+            <li>Une démonstration de cette version, ouverte à tous&nbsp;: articles d'exemple, recherche, filtres, liste, panier et commande fictive. Rien n'y est vendu ni enregistré.</li>
           </ul>
+          </div>
         </div>
-        <h2>Mes choix techniques</h2>
-        <div>
-          <dl class="choices">
-            <div><dt>Symfony pour démarrer</dt><dd>Un cadre complet pour apprendre les bases solides : entités, contrôleurs, formulaires, sécurité.</dd></div>
+        <div class="partie">
+          <h2>Mes choix techniques</h2>
+          <div>
+          <dl class="choix">
+            <div><dt>Symfony pour démarrer</dt><dd>Un cadre complet pour apprendre les bases solides&nbsp;: entités, contrôleurs, formulaires, sécurité.</dd></div>
             <div><dt>Vue 3 pour la refonte</dt><dd>Une interface plus fluide et une séparation nette entre le site et son API.</dd></div>
           </dl>
+          </div>
         </div>
-        <h2>Ce que j'en retiens</h2>
-        <div>
-          <p>C'est le projet qui m'a fait passer des exercices aux vrais besoins : un client, des photos, des commandes. Le refaire en Vue m'a aussi appris à reprendre et améliorer un projet existant.</p>
+        <div class="partie">
+          <h2>Ce que j'en retiens</h2>
+          <div>
+          <p>C'est le projet qui m'a fait passer des exercices aux vrais besoins&nbsp;: un client, des photos, des commandes. Le refaire en Vue m'a aussi appris à reprendre et améliorer un projet existant.</p>
+          </div>
         </div>
       </section>
-      <section class="gallery" aria-label="Captures d'écran">
-        <figure class="shot wide">
-          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/luch-vintage/catalogue.webp" alt="Catalogue de la boutique Luch Vintage" loading="lazy" /></div>
+
+      <section class="galerie" aria-label="Captures d'écran">
+        <figure class="vue large">
+          <div class="capture"><img src="/projets/luch-vintage/catalogue.webp" alt="Catalogue de la boutique Luch Vintage" width="1555" height="782" loading="lazy" /></div>
           <figcaption>Le catalogue, avec recherche, filtres et tri.</figcaption>
         </figure>
-        <figure class="shot">
-          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/luch-vintage/article.webp" alt="Fiche d'une chemise dans la boutique" loading="lazy" /></div>
+        <figure class="vue">
+          <div class="capture"><img src="/projets/luch-vintage/article.webp" alt="Fiche d'une chemise dans la boutique" width="1555" height="782" loading="lazy" /></div>
           <figcaption>La fiche d'une pièce unique.</figcaption>
         </figure>
-        <figure class="shot">
-          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/luch-vintage/panier.webp" alt="Panier avec trois articles" loading="lazy" /></div>
+        <figure class="vue">
+          <div class="capture"><img src="/projets/luch-vintage/panier.webp" alt="Panier avec trois articles" width="1555" height="782" loading="lazy" /></div>
           <figcaption>Le panier, avec la livraison calculée.</figcaption>
         </figure>
-        <figure class="shot phone">
-          <div class="browser"><img src="/projets/luch-vintage/mobile-catalogue.webp" alt="Catalogue sur téléphone" loading="lazy" /></div>
+        <figure class="vue tel">
+          <div class="capture"><img src="/projets/luch-vintage/mobile-catalogue.webp" alt="Catalogue sur téléphone" width="375" height="812" loading="lazy" /></div>
           <figcaption>Le catalogue sur téléphone.</figcaption>
         </figure>
-        <figure class="shot phone">
-          <div class="browser"><img src="/projets/luch-vintage/mobile-article.webp" alt="Fiche d'un article sur téléphone" loading="lazy" /></div>
+        <figure class="vue tel">
+          <div class="capture"><img src="/projets/luch-vintage/mobile-article.webp" alt="Fiche d'un article sur téléphone" width="375" height="812" loading="lazy" /></div>
           <figcaption>Une fiche sur téléphone.</figcaption>
         </figure>
-        <figure class="shot wide">
-          <div class="browser"><p class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></p><img src="/projets/luch-vintage/accueil.webp" alt="Accueil de la boutique Luch Vintage" loading="lazy" /></div>
+        <figure class="vue large">
+          <div class="capture"><img src="/projets/luch-vintage/accueil.webp" alt="Accueil de la boutique Luch Vintage" width="1555" height="782" loading="lazy" /></div>
           <figcaption>L'accueil de la boutique.</figcaption>
         </figure>
       </section>
 
-      <a class="next" href="/projets/innovevents.html"><span>Projet suivant</span><strong>Innov'Events →</strong></a>
+      <a class="suivant" href="/projets/innovevents.html"><span class="image"><img src="/accueil/innovevents.webp" width="1600" height="1000" alt="" loading="lazy" /></span><span class="texte"><span>Projet suivant</span><strong>Innov'Events</strong></span></a>
     </main>
 
-    <footer class="footer">
-      <p><a href="mailto:contact@rascleromain.fr">contact@rascleromain.fr</a> · <a href="https://github.com/RomainRas" target="_blank" rel="noopener">GitHub</a></p>
-      <p>© 2026 Romain Rascle</p>
+    <footer class="pied">
+      <p><a href="mailto:contact@rascleromain.fr">contact@rascleromain.fr</a></p>
+      <p><a href="https://github.com/RomainRas" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nouvel onglet)</span></a></p>
     </footer>
-
-    <script type="module" src="/src/case.js"></script>
+    <a class="remonter" href="#top"><span class="sr-only">Revenir en haut</span><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 15V2M1 7l5-5 5 5" /></svg></a>
+    <script type="module" src="/src/projet.js"></script>
   </body>
 </html>
