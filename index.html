@@ -2,124 +2,135 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Romain Rascle, développeur full-stack</title>
-    <meta name="description" content="Romain Rascle, développeur full-stack : applications web de bout en bout, de l'interface au serveur." />
-    <meta name="theme-color" content="#1a191d" />
+    <meta name="description" content="Romain Rascle, développeur full-stack : une visite en 3D, une pièce par projet, du serveur à l'interface." />
+    <meta name="theme-color" content="#0e1220" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
-  <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <div class="bonjour" aria-hidden="true"><p></p></div>
+  <body class="booting">
+    <a class="skip" href="#codex">Aller au contenu</a>
 
-    <header class="barre">
-      <a class="logo" href="#top" aria-label="Romain Rascle, retour en haut">romain<b>.</b>rascle</a>
-      <button class="ouvrir" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Menu</span></button>
-      <nav id="menu" aria-label="Navigation principale"><a href="#top">accueil</a><a href="#metier">métier</a><a href="#projets">projets</a><a href="#parcours">parcours</a><a href="#contact">contact</a></nav>
-    </header>
+    <div id="gate" role="status" aria-label="Chargement du portfolio">
+      <p class="g-word poster" aria-hidden="true">Bonjour</p>
+      <div class="gate-bar" aria-hidden="true"><i id="gateFill"></i></div>
+    </div>
 
-    <main id="contenu">
-      <section id="top" class="hero" aria-labelledby="titre">
-        <div class="scene" aria-hidden="true"><video src="/accueil/blocs.mp4" poster="/accueil/blocs.webp" muted loop playsinline preload="auto"></video></div>
-        <div class="nom">
-          <h1 id="titre">Romain Rascle</h1>
-          <p class="role">Développeur full-stack, de l'interface au serveur.</p>
+    <div id="stage" aria-hidden="true">
+      <div id="css3d"></div>
+      <canvas id="gl"></canvas>
+      <div id="flat"></div>
+    </div>
+
+    <!-- Les deux volets de l'ouverture -->
+    <div id="lanes">
+      <section class="lane eng" id="laneL" aria-label="Côté serveur">
+        <header class="lane-h"><b>Serveur</b></header>
+        <div class="strip">
+          <a class="lc" href="#st-innov" data-go="innov"><figure class="lc-art" data-art="innov" aria-hidden="true"></figure><div class="lc-b"><h3>Innov'Events</h3><ul class="lc-t"><li>31/31 suites de tests</li></ul></div></a>
+          <a class="lc" href="#st-ressort" data-go="ressort"><figure class="lc-art" data-art="ressort" aria-hidden="true"></figure><div class="lc-b"><h3>Ressort</h3><ul class="lc-t"><li>Fastify, PostgreSQL</li></ul></div></a>
+          <a class="lc" href="#st-dac" data-go="dac"><figure class="lc-art" data-art="dac" aria-hidden="true"></figure><div class="lc-b"><h3>Studio DAC</h3><ul class="lc-t"><li>PHP</li></ul></div></a>
+          <a class="lc" href="#st-luch" data-go="luch"><figure class="lc-art" data-art="luch" aria-hidden="true"></figure><div class="lc-b"><h3>Luch Vintage</h3><ul class="lc-t"><li>PHP, MySQL</li></ul></div></a>
         </div>
-        <div class="avec">
-          <p>Je travaille avec</p>
-          <ul><li>Vue</li><li>React</li><li>TypeScript</li><li>PHP</li><li>Docker</li></ul>
-        </div>
-        <a class="descendre" href="#metier"><span class="sr-only">Descendre</span><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1 9l5 5 5-5" /></svg></a>
       </section>
+      <section class="lane cre" id="laneR" aria-label="Côté interface">
+        <header class="lane-h"><b>Interface</b></header>
+        <div class="strip">
+          <a class="lc" href="#st-innov" data-go="innov"><figure class="lc-art"><img src="/accueil/innovevents-carre.webp" alt="" width="1200" height="1200" /></figure><div class="lc-b"><h3>Innov'Events</h3><ul class="lc-t"><li>Vue 3</li></ul></div></a>
+          <a class="lc" href="#st-ressort" data-go="ressort"><figure class="lc-art"><img src="/accueil/ressort-carre.webp" alt="" width="1200" height="1200" /></figure><div class="lc-b"><h3>Ressort</h3><ul class="lc-t"><li>React 19</li></ul></div></a>
+          <a class="lc" href="#st-dac" data-go="dac"><figure class="lc-art"><img src="/accueil/studiodac-carre.webp" alt="" width="1200" height="1200" /></figure><div class="lc-b"><h3>Studio DAC</h3><ul class="lc-t"><li>HTML, CSS, JS</li></ul></div></a>
+          <a class="lc" href="#st-luch" data-go="luch"><figure class="lc-art"><img src="/accueil/luchvintage-carre.webp" alt="" width="1200" height="1200" /></figure><div class="lc-b"><h3>Luch Vintage</h3><ul class="lc-t"><li>Vue 3</li></ul></div></a>
+        </div>
+      </section>
+    </div>
 
-      <section id="metier" class="metier" aria-labelledby="metier-titre">
-        <h2 id="metier-titre">Mon métier</h2>
-        <ul class="trois">
-          <li>
-            <div class="tete"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 6h40v28H4zM18 34v8M30 34v8M12 42h24"/></svg><h3><mark class="rose">Interface</mark><br />Vue, React</h3></div>
-            <p class="balise">Des pages claires et rapides, sur téléphone comme sur ordinateur. Vue 3, React, TypeScript, HTML et CSS.</p>
-          </li>
-          <li>
-            <div class="tete"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h36v14H6zM6 28h36v14H6zM13 13h.1M13 35h.1M21 13h14M21 35h14"/></svg><h3><mark class="bleu">Serveur</mark><br />PHP, Node.js</h3></div>
-            <p class="balise">Comptes, paiements, documents, données. Symfony, Fastify, MySQL, PostgreSQL et MongoDB.</p>
-          </li>
-          <li>
-            <div class="tete"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V6M13 17 24 6l11 11M6 30v12h36V30"/></svg><h3><mark class="orange">Mise en ligne</mark><br />Docker, CI</h3></div>
-            <p class="balise">Des projets testés, hébergés et mis à jour automatiquement. Docker, GitHub Actions, Linux.</p>
-          </li>
+    <div id="hud">
+      <div class="hud-top">
+        <a class="player" href="#codex" aria-label="Romain Rascle, retour au début"><span class="mark" aria-hidden="true"><i></i><i></i></span><span class="player-t"><b>Romain Rascle</b><span id="where">Deux moitiés</span></span></a>
+        <div class="hud-right"><button class="pill" id="foundBtn" type="button">Menu</button></div>
+      </div>
+      <div class="seam-card" id="seamCard" hidden></div>
+      <div class="seam-v" id="seamV" aria-hidden="true"><span class="seam-mark"></span><b>Romain Rascle</b><em>Défilez ↓</em></div>
+      <div class="merge-cap" id="mergeCap" aria-hidden="true"><span>Développeur</span><b>Full-stack.</b></div>
+      <article class="obj" id="obj" aria-live="polite">
+        <div class="obj-num"><b id="objN">00</b><span>/05</span></div>
+        <div class="obj-mid"><span class="obj-k"><span id="objSide"></span> · <span id="objT"></span></span><p class="obj-p" id="objP"></p><div class="obj-chips" id="objChips" hidden></div></div>
+        <div class="obj-act" id="objAct"></div>
+      </article>
+      <div class="tip" id="tip" hidden></div>
+      <nav class="rail" id="track" aria-label="Où vous êtes">
+        <div class="rail-line"><div class="tk-fill" id="tkFill"></div><div class="tk-ticks" id="ticks"></div></div>
+        <div class="rail-at"><b class="rail-n"><i id="railN">00</i></b><em id="railT"></em></div>
+      </nav>
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+    </div>
+
+    <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="menuT">
+      <div class="menu-card">
+        <div class="menu-h"><h2 id="menuT">Le plan</h2><button class="x" type="button" data-close>Fermer</button></div>
+        <ol class="menu-l" id="menuL"></ol>
+        <p class="menu-keys"><button class="linkish" type="button" data-simple>Version sans 3D</button></p>
+      </div>
+    </div>
+    <div class="dossier" id="dossier" hidden role="dialog" aria-modal="true" aria-labelledby="dosT">
+      <div class="dos-card">
+        <div class="dos-h"><span class="dos-k" id="dosK"></span><button class="x" type="button" data-close>Fermer</button></div>
+        <div class="dos-body" id="dosBody"></div>
+      </div>
+    </div>
+
+    <!-- Tous les textes du site : la visite y lit ses fiches, et la version sans 3D les affiche tels quels -->
+    <main id="codex" class="codex" tabindex="-1">
+      <header class="cx-head">
+        <h1>Romain Rascle</h1>
+        <p class="cx-lede">Développeur full-stack : je conçois des applications web de bout en bout, de la base de données à l'interface.</p>
+        <p class="cx-links"><a href="mailto:contact@rascleromain.fr">contact@rascleromain.fr</a> · <a href="https://github.com/RomainRas" target="_blank" rel="noopener">GitHub</a></p>
+      </header>
+
+      <article class="st" id="st-innov" data-id="innov" data-side="innov" data-title="Innov'Events" data-blurb="L'outil de gestion d'une agence événementielle.">
+        <h2>Innov'Events</h2>
+        <figure class="st-hero"><img src="/accueil/innovevents.webp" alt="Innov'Events sur ordinateur et sur téléphone" width="1600" height="1000" loading="lazy" /></figure>
+        <p>L'outil de gestion d'une agence événementielle, de la demande de devis du visiteur jusqu'à l'application mobile de l'équipe : conçu, testé et déployé de bout en bout, pour l'examen de Concepteur Développeur d'Applications.</p>
+        <h3>Le besoin</h3>
+        <p>L'agence (fictive) travaille avec un fichier Excel, des documents Word et un agenda partagé. Un devis envoyé avec une mauvaise adresse de facturation a failli lui coûter un gros contrat : il lui fallait une seule source de vérité.</p>
+        <h3>Ce que j'ai fait</h3>
+        <ul>
+          <li>Le site public : événements, avis validés, contact et demande de devis.</li>
+          <li>Le parcours commercial complet, du prospect au devis PDF que le client accepte, refuse ou fait modifier.</li>
+          <li>Trois espaces : client, employé et administratrice.</li>
+          <li>Une application mobile installable, consultable hors ligne.</li>
         </ul>
-        <pre class="decor" aria-hidden="true">&lt;html lang=&quot;fr&quot;&gt;
-  &lt;head&gt;
-    &lt;title&gt;Romain Rascle&lt;/title&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;h1&gt;Bonjour !&lt;/h1&gt;
-    &lt;p&gt;
-      Si vous lisez ceci, vous regardez vraiment
-      tout. On devrait bien s&#x27;entendre.
-    &lt;/p&gt;
-    &lt;a href=&quot;#contact&quot;&gt;Écrivez-moi&lt;/a&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</pre>
-      </section>
+        <h3>En chiffres</h3>
+        <dl class="st-tally"><div><dt>Suites de tests au vert</dt><dd>31/31</dd></div><div><dt>Tests unitaires</dt><dd>79</dd></div><div><dt>Code PHP couvert</dt><dd>93 %</dd></div><div><dt>Écrans maquettés</dt><dd>46</dd></div></dl>
+        <p class="st-skills"><span>Vue 3</span><span>PHP 8.4</span><span>MySQL</span><span>MongoDB</span><span>Docker</span><span>GitHub Actions</span></p>
+        <p class="st-go"><a class="btn btn-solid" href="https://innovevents.rascleromain.fr" target="_blank" rel="noopener">Voir le site ↗</a><a class="btn" href="https://github.com/RomainRas/innovevents-manager" target="_blank" rel="noopener">Le code ↗</a><a class="btn" href="/projets/innovevents.html">L'étude complète</a></p>
+      </article>
 
-      <section id="projets" class="projets" aria-labelledby="projets-titre">
-        <div class="avant">
-          <div>
-            <h2 id="projets-titre">Mes <br />projets</h2>
-            <p class="mono">Une application de gestion, une application mobile, le site d'un studio d'architecture et une boutique. Conçus, développés et mis en ligne de bout en bout.</p>
-          </div>
-          <div class="vedette">
-            <img src="/accueil/vedette.webp" width="426" height="655" alt="L'application mobile d'Innov'Events sur un téléphone" />
-            <svg class="fleche" viewBox="0 0 120 110" aria-hidden="true"><path d="M8 104C10 60 40 26 104 20M80 6l26 13-18 23" /></svg>
-            <div><p>Projet à la une</p><p class="titre">Innov'Events</p><a class="bouton" href="/projets/innovevents.html">Voir le projet</a></div>
-          </div>
-        </div>
-        <div class="filtres" role="group" aria-label="Filtrer les projets">
-          <span>Afficher</span>
-          <button type="button" aria-pressed="true" data-filtre="">Tous<sup>04</sup></button>
-          <button type="button" aria-pressed="false" data-filtre="appli">Applications<sup>02</sup></button>
-          <button type="button" aria-pressed="false" data-filtre="site">Sites<sup>02</sup></button>
-        </div>
-        <ul class="cartes">
-          <li class="carte grande" data-genre="appli">
-            <a href="/projets/innovevents.html"><span class="image"><img src="/accueil/innovevents.webp" width="1600" height="1000" alt="" loading="lazy" /></span>
-              <h3>Innov'Events</h3><p>Application</p><p class="voir">Voir le projet</p></a>
-          </li>
-          <li class="carte " data-genre="appli">
-            <a href="/projets/ressort.html"><span class="image"><img src="/accueil/ressort.webp" width="1600" height="1000" alt="" loading="lazy" /></span>
-              <h3>Ressort</h3><p>Application mobile</p><p class="voir">Voir le projet</p></a>
-          </li>
-          <li class="carte " data-genre="site">
-            <a href="/projets/studio-dac.html"><span class="image"><img src="/accueil/studiodac.webp" width="1600" height="1000" alt="" loading="lazy" /></span>
-              <h3>Studio DAC</h3><p>Site client</p><p class="voir">Voir le projet</p></a>
-          </li>
-          <li class="carte grande droite" data-genre="site">
-            <a href="/projets/luch-vintage.html"><span class="image"><img src="/accueil/luchvintage.webp" width="1600" height="1000" alt="" loading="lazy" /></span>
-              <h3>Luch Vintage</h3><p>Boutique en ligne</p><p class="voir">Voir le projet</p></a>
-          </li>
-          <li class="carte libre"><a href="#contact"><h3>Le prochain, c'est le vôtre&nbsp;?</h3><p>La place est libre.</p><p class="voir">En parler</p></a></li>
-        </ul>
-      </section>
-
-      <section id="parcours" class="parcours" aria-labelledby="parcours-titre">
-        <h2 id="parcours-titre">Mon <br />parcours</h2>
-        <div class="pile"><details name="parcours" open><summary><span>Ressort, et mon propre serveur</span><span class="date">Fin 2026</span></summary><div><p>Une application de rééducation du tendon d'Achille, avec séances guidées, chronos et suivi. Et un serveur que je gère moi-même pour héberger tous mes projets.</p><ul><li>React</li><li>TypeScript</li><li>Fastify</li><li>PostgreSQL</li><li>Linux</li></ul></div></details><details name="parcours"><summary><span>Studio DAC, premier site client</span><span class="date">2026</span></summary><div><p>Le site d'un studio d'architecture et de paysage, avec un outil pour composer soi-même les pages de projets.</p><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li></ul></div></details><details name="parcours"><summary><span>Formation Concepteur Développeur d'Applications</span><span class="date">2026</span></summary><div><p>Formation et examen avec Innov'Events&nbsp;: une application complète pour une agence événementielle, testée et déployée.</p><ul><li>Vue 3</li><li>PHP</li><li>MySQL</li><li>MongoDB</li><li>Docker</li></ul></div></details><details name="parcours"><summary><span>Luch Vintage, premier vrai projet</span><span class="date">2025</span></summary><div><p>Une boutique en ligne de vêtements vintage, d'abord en Symfony avec paiement Stripe, puis refaite en Vue.</p><ul><li>Symfony</li><li>Vue 3</li><li>MySQL</li><li>Stripe</li></ul></div></details></div>
-      </section>
-
-      <section id="contact" class="contact" aria-labelledby="contact-titre">
-        <div class="moi">
-          <h2 id="contact-titre">Ouvert aux projets et à l'alternance</h2>
-          <p class="mono">Vous avez un projet, ou une place en alternance&nbsp;? <br />Écrivez-moi, je vous réponds directement.</p>
-          <p class="adresse"><a href="mailto:contact@rascleromain.fr">contact@rascleromain.fr</a></p>
-          <p class="mono"><a href="https://github.com/RomainRas" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nouvel onglet)</span></a></p>
-        </div>
-        <div class="bloc violet"><h3>Je vais jusqu'au bout</h3><p>Une application n'est finie pour moi que lorsqu'elle est testée, documentée et en ligne.</p></div>
-        <div class="bloc bleu"><h3>Tout est en ligne</h3><p>Chaque projet a sa propre adresse, à retrouver sur sa page. Ressort s'ouvre sur invitation.</p></div>
-        <div class="bloc prune"><h3>Et hébergé par moi</h3><p>Ce site, Innov'Events et Ressort tournent sur un serveur que je gère de A à Z.</p></div>
-      </section>
+      <article class="st" id="st-ressort" data-id="ressort" data-side="ressort" data-title="Ressort" data-blurb="Une application mobile, accessible sur invitation.">
+        <h2>Ressort</h2>
+        <p>Une application mobile en React 19, TypeScript, Fastify et PostgreSQL. Accessible sur invitation.</p>
+        <p class="st-go"><a class="btn" href="/projets/ressort.html">L'étude complète</a></p>
+      </article>
+      <article class="st" id="st-dac" data-id="dac" data-side="dac" data-title="Studio DAC" data-blurb="Le site d'un studio, en ligne.">
+        <h2>Studio DAC</h2>
+        <p>Un site client en HTML, CSS, JavaScript et PHP.</p>
+        <p class="st-go"><a class="btn" href="/projets/studio-dac.html">L'étude complète</a></p>
+      </article>
+      <article class="st" id="st-luch" data-id="luch" data-side="luch" data-title="Luch Vintage" data-blurb="Une boutique de démonstration.">
+        <h2>Luch Vintage</h2>
+        <p>Une boutique en ligne de démonstration en Vue 3, PHP et MySQL.</p>
+        <p class="st-go"><a class="btn" href="/projets/luch-vintage.html">L'étude complète</a></p>
+      </article>
+      <article class="st" id="st-contact" data-id="contact" data-side="contact" data-title="Contact" data-blurb="Un projet, une alternance ? Écrivez-moi.">
+        <h2>Contact</h2>
+        <p>Un projet, une alternance ? Écrivez-moi.</p>
+        <p class="st-go"><a class="btn btn-solid" href="mailto:contact@rascleromain.fr">contact@rascleromain.fr</a><a class="btn" href="https://github.com/RomainRas" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </article>
     </main>
-    <a class="remonter" href="#top"><span class="sr-only">Revenir en haut</span><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 15V2M1 7l5-5 5 5" /></svg></a>
-    <script type="module" src="/src/accueil.js"></script>
+
+    <div class="wipe" id="wipe" aria-hidden="true"></div>
+    <div id="grain" aria-hidden="true"></div>
+    <div id="scroller" aria-hidden="true"></div>
+    <script type="module" src="/src/visite/visite.js"></script>
   </body>
 </html>

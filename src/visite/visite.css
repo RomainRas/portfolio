@@ -1,0 +1,49 @@
+/* Ce qui change par rapport au modèle : le volet interface, les couleurs de chaque pièce, le téléphone. */
+
+/* « Bonjour » */
+#gate{background:var(--accent)}
+#gate .g-word{text-transform:none;animation:none;letter-spacing:-.03em}
+
+/* le volet de droite : bleu, avec les vrais écrans des projets */
+.lane.cre{background:var(--accent);color:var(--paper);--line:var(--line-d)}
+#laneR .lc-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+#laneR .lc:hover .lc-art img{transform:scale(1.03)}
+#laneR .lane-h b{font-family:var(--f-poster)}
+
+/* la fiche de la pièce prend les couleurs du projet */
+.obj[data-side="innov"]{background:#FFC61A;color:var(--black)}
+.obj[data-side="innov"] .obj-num b{color:#C7241A}
+.obj[data-side="innov"] .obj-k{opacity:.8}
+.obj .obj-act a.btn{display:inline-flex;align-items:center}
+
+.menu-l button{grid-template-columns:30px 1fr auto}
+.menu-l button.side-both,.menu-l button.side-contact{background:var(--paper-2)}
+.menu-l button.side-innov{background:#D9291C;color:#FFF3D6}
+.menu-l button.side-ressort{background:#1B1710;color:#E7C37A}
+.menu-l button.side-dac{background:#D8CBB6;color:#2F281F}
+.menu-l button.side-luch{background:#0F5B41;color:#F7D9DF}
+.menu-l button .s{color:inherit}
+.menu-l button:disabled{opacity:.55;cursor:default;transform:none}
+.menu-l button:hover{color:inherit}
+
+.st-hero{margin:0 0 20px}
+.st-hero img{width:100%;height:auto;border-radius:var(--r2)}
+.st-tally{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:560px){.st-tally{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+body.simple .lane .lc{display:grid;gap:12px;padding:24px 16px}
+body.simple #laneR .lc-art img{position:static;height:auto}
+
+.dos-body .st-hero{aspect-ratio:16/10}
+
+/* le nom de la page et le bouton du menu gardent leur place au-dessus des volets */
+.player-t span{color:#AEBBFF}
+@media (min-width:761px){body.three .lane .lane-h{padding-top:72px}}
+body.stack.three #laneL .intro-name{font-size:21cqw}
+body.stack.three #laneR .intro-name{font-size:29cqw}
+#laneR .lc-art img{transform:scale(1.14)}
+#laneR .lc:hover .lc-art img{transform:scale(1.18)}
+body.stack.three .lane .intro-name{justify-content:center}
+body.stack.three .lc-intro{overflow:hidden}
+body.simple .lane .lane-h b{font-size:clamp(40px,5vw,64px)}
+body.simple #laneR .lc-art img{transform:none;height:100%;object-position:50% 60%}
