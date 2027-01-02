@@ -839,9 +839,9 @@ function letterTex(){
   const [c, g] = makeCanvas(900, 640);
   g.fillStyle = HEX.paper; g.fillRect(0, 0, 900, 640);
   g.fillStyle = HEX.bleu; g.fillRect(0, 0, 900, 14);
-  g.fillStyle = HEX.black; posterFont(g, 112); g.fillText('UN PROJET ?', 50, 128);
-  g.fillStyle = HEX.bleu; g.fillText('UNE ALTERNANCE ?', 50, 228);
-  g.font = '500 30px "Geist Mono Variable", monospace'; g.fillStyle = '#5C5B58'; g.fillText('ÉCRIVEZ-MOI — ROMAIN', 54, 284);
+  g.fillStyle = HEX.black; posterFont(g, 112); g.fillText('BONJOUR,', 50, 128);
+  g.fillStyle = HEX.bleu; g.fillText('ÉCRIVEZ-MOI.', 50, 228);
+  g.font = '500 30px "Geist Mono Variable", monospace'; g.fillStyle = '#5C5B58'; g.fillText('JE RÉPONDS DIRECTEMENT — ROMAIN', 54, 284);
   return texFrom(c);
 }
 function buildContact(i){
