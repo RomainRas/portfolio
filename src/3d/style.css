@@ -1,0 +1,126 @@
+/* Accueil en 3D : une pièce noire, et des objets éclairés un par un. */
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/bricolage-grotesque';
+
+:root {
+  --noir: #0b0c0b;
+  --encre: #f2f0ea;
+  --doux: #b4b5ab;
+  --vert: #3dff8f;
+  --titre: 'Archivo Variable', 'Arial Narrow', Impact, sans-serif;
+  --texte: 'Bricolage Grotesque Variable', system-ui, 'Segoe UI', sans-serif;
+  --marge: clamp(18px, 4vw, 64px);
+  --sortie: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--noir);
+  color: var(--encre);
+  font: 400 18px/1.55 var(--texte);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 0.25em; }
+a:hover { color: var(--vert); }
+:focus-visible { outline: 3px solid var(--vert); outline-offset: 4px; }
+p, ul, ol, h1, h2, h3, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+strong { font-weight: 650; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; left: 16px; top: -80px; z-index: 10; padding: 10px 16px; background: var(--vert); color: var(--noir); }
+.skip-link:focus { top: 12px; }
+
+/* La scène est derrière le texte ; seule la pile reçoit la souris, par son emplacement. */
+.scene { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s var(--sortie); }
+.webgl .scene { opacity: 1; }
+.webgl .stage img { visibility: hidden; }
+.stage { display: grid; place-items: center; }
+.stage img { max-width: 86%; max-height: 62vh; }
+
+h1, h2, h3 { font-family: var(--titre); font-stretch: 62.5%; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.92; text-wrap: balance; }
+h1 { font-size: clamp(92px, 15.2vw, 290px); line-height: 0.84; }
+h1 span { display: block; }
+h2, .step h3, .projet h3 { font-size: clamp(54px, 7.2vw, 124px); }
+.metier, blockquote { font-size: clamp(23px, 2.2vw, 34px); font-weight: 600; line-height: 1.2; }
+
+.nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px var(--marge); background: var(--noir); font-size: 17px; }
+.nav a { text-decoration: none; }
+.marque { font-weight: 700; }
+.nav ul { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+
+.bouton { display: inline-flex; align-items: center; min-height: 52px; padding: 12px 24px; background: var(--vert); color: var(--noir); font-weight: 700; text-decoration: none; transition: transform 140ms var(--sortie), background-color 180ms ease; }
+.bouton:hover { background: var(--encre); color: var(--noir); }
+.bouton:active { transform: scale(0.97); }
+.liens { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.tools { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 650; font-size: 20px; }
+
+/* ---------- La pile ---------- */
+.pile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); padding: 0 var(--marge); }
+.pile-texte { grid-column: 1; grid-row: 1; }
+.pile > .stage { grid-column: 2; grid-row: 1; position: sticky; top: 64px; height: calc(100svh - 64px); cursor: grab; touch-action: pan-y; }
+.pile > .stage:active { cursor: grabbing; }
+.hero { display: flex; flex-direction: column; justify-content: center; gap: 22px; min-height: calc(100svh - 64px); padding-bottom: 5vh; }
+.metier { margin-top: 10px; }
+.intro { max-width: 30em; }
+.step { display: flex; flex-direction: column; justify-content: center; gap: 22px; min-height: 92svh; }
+.step p { max-width: 27em; font-size: 20px; }
+.astuce { color: var(--doux); }
+
+/* ---------- Réalisations ---------- */
+#realisations { padding: 22vh var(--marge) 0; }
+.entete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 60px; }
+.entete p { max-width: 20em; font-size: 20px; }
+.projet { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: 4vw; min-height: 100svh; }
+.projet .stage { height: 86svh; }
+.projet:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+.projet:nth-of-type(even) .stage { order: 2; }
+.projet-texte { display: flex; flex-direction: column; gap: 22px; }
+.projet h3 { font-size: clamp(54px, 6vw, 104px); }
+.projet h3 a { text-decoration: none; }
+
+/* ---------- Parcours ---------- */
+.parcours { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 7vw; padding: 20vh var(--marge); }
+.parcours-texte { display: flex; flex-direction: column; gap: 26px; align-self: start; position: sticky; top: 110px; }
+.frise { display: grid; gap: 52px; }
+.annee { display: block; margin-bottom: 10px; font: 900 clamp(54px, 6vw, 104px) / 0.9 var(--titre); font-stretch: 62.5%; letter-spacing: -0.02em; text-transform: uppercase; }
+.frise p { max-width: 32em; font-size: 20px; }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 4vw; min-height: 100svh; padding: 0 var(--marge); }
+.contact-texte { display: flex; flex-direction: column; gap: 26px; }
+.contact p { max-width: 30em; }
+.contact .stage { height: 80svh; cursor: grab; touch-action: pan-y; }
+.pied { display: flex; justify-content: space-between; padding: 28px var(--marge); }
+
+/* Apparitions : seulement si le script tourne et que les animations sont acceptées. */
+@media (prefers-reduced-motion: no-preference) {
+  .anime .monte { opacity: 0; transform: translateY(28px); transition: opacity 0.8s var(--sortie), transform 0.8s var(--sortie); transition-delay: calc(var(--i, 0) * 80ms); }
+  .anime .monte.vu { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Téléphone : la pile en haut, le texte dessous ---------- */
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .nav { padding: 12px var(--marge); }
+  .nav ul { gap: 16px; font-size: 15px; }
+  .nav li:nth-child(1), .nav li:nth-child(3) { display: none; }
+  .pile, .projet, .projet:nth-of-type(even), .parcours, .contact { grid-template-columns: minmax(0, 1fr); }
+  .pile-texte, .pile > .stage { grid-column: 1; }
+  .pile > .stage { top: 52px; height: 43svh; }
+  h1 { font-size: min(25vw, 13svh); }
+  .hero { padding-top: 36svh; }
+  .hero, .step { justify-content: flex-end; min-height: calc(100svh - 52px); padding-bottom: 30px; gap: 14px; }
+  .step p, .entete p, .frise p { font-size: 18px; }
+  .tools { font-size: 18px; }
+  #realisations { padding-top: 14vh; }
+  .projet { min-height: 0; gap: 8px; padding-top: 7vh; }
+  .projet .stage { height: 42svh; order: 0 !important; }
+  .parcours { gap: 56px; padding-block: 16vh; }
+  .parcours-texte { position: static; }
+  .contact .stage { order: -1; height: 40svh; }
+}

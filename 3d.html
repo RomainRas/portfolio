@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Romain Rascle, développeur full-stack</title>
+    <meta name="description" content="Prototype 3D du portfolio de Romain Rascle, développeur full-stack." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b0c0b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <canvas class="scene" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a class="marque" href="#top">Romain Rascle</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#pile">Outils</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <!-- La pile reste à l'écran pendant que le texte défile : elle s'ouvre couche par couche. -->
+      <div class="pile" id="top">
+        <div class="stage" data-stage="pile"><img src="/projets/innovevents/accueil.webp" alt="" /></div>
+        <div class="pile-texte">
+          <section class="hero" aria-labelledby="titre">
+            <h1 id="titre"><span>Romain</span> <span>Rascle</span></h1>
+            <p class="metier">Développeur full-stack</p>
+            <p class="intro">Je conçois des applications web de bout en bout, de l'interface au serveur. Ouvert aux projets et à l'alternance.</p>
+            <p class="liens"><a class="bouton" href="#realisations">Voir mes réalisations</a><a href="#contact">Me contacter</a></p>
+          </section>
+          <section id="pile" aria-labelledby="pile-titre">
+            <div class="step step-titre" data-layer="-1">
+              <h2 id="pile-titre">Toute la pile</h2>
+              <p>Cinq couches font tourner une application. Je travaille sur chacune d'elles.</p>
+              <p class="astuce">Faites tourner la pile avec la souris ou le doigt.</p>
+            </div>
+          <article class="step" data-layer="0">
+            <h3>Interface</h3>
+            <p>Ce que vos utilisateurs voient et touchent : pensé d'abord pour le téléphone, utilisable au clavier.</p>
+            <ul class="tools"><li>Vue 3</li><li>React</li><li>TypeScript</li><li>JavaScript</li><li>HTML / CSS</li></ul>
+          </article>
+          <article class="step" data-layer="1">
+            <h3>API</h3>
+            <p>Les règles du métier, réunies au même endroit, derrière des routes protégées.</p>
+            <ul class="tools"><li>PHP</li><li>Symfony</li><li>Node.js / Fastify</li><li>API REST</li></ul>
+          </article>
+          <article class="step" data-layer="2">
+            <h3>Données</h3>
+            <p>Un modèle réfléchi avant le code, puis des migrations pour le faire évoluer sans rien casser.</p>
+            <ul class="tools"><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li></ul>
+          </article>
+          <article class="step" data-layer="3">
+            <h3>Tests</h3>
+            <p>Sur Innov'Events, 31 suites de tests sur 31 sont au vert. Chaque plot en est une.</p>
+            <ul class="tools"><li>PHPUnit</li><li>Vitest</li><li>Playwright</li><li>Accessibilité</li></ul>
+          </article>
+          <article class="step" data-layer="4">
+            <h3>Déploiement</h3>
+            <p>J'envoie mon code sur GitHub, et la nouvelle version arrive toute seule sur le serveur que j'administre.</p>
+            <ul class="tools"><li>Docker</li><li>GitHub Actions</li><li>Caddy</li><li>Linux / VPS</li></ul>
+          </article>
+          </section>
+        </div>
+      </div>
+
+      <section id="realisations" aria-labelledby="real-titre">
+        <div class="entete">
+          <h2 id="real-titre">Mes réalisations</h2>
+          <p>Quatre projets réels, du site client à l'application complète.</p>
+        </div>
+        <article class="projet">
+          <div class="stage" data-stage="innovevents"><img src="/projets/innovevents/accueil.webp" alt="Accueil du site Innov'Events" loading="lazy" /></div>
+          <div class="projet-texte">
+            <h3><a href="/projets/innovevents.html">Innov'Events</a></h3>
+            <p>Gestion complète d'une agence événementielle : demandes de devis, devis PDF, espaces client, équipe et administration, application mobile.</p>
+            <ul class="tools"><li>Vue 3</li><li>PHP 8.4</li><li>MySQL</li><li>MongoDB</li><li>Docker</li><li>CI/CD</li></ul>
+            <p class="liens"><a class="bouton" href="/projets/innovevents.html">Voir le projet<span class="sr-only"> Innov'Events</span></a><a href="https://innovevents.rascleromain.fr" target="_blank" rel="noopener">Voir le site<span class="sr-only"> Innov'Events (nouvel onglet)</span></a><a href="https://github.com/RomainRas/innovevents-manager" target="_blank" rel="noopener">Code source<span class="sr-only"> Innov'Events (nouvel onglet)</span></a></p>
+          </div>
+        </article>
+        <article class="projet">
+          <div class="stage" data-stage="ressort"><img src="/projets/ressort/chrono.webp" alt="Chrono de repos de Ressort, sur un suivi inventé" loading="lazy" /></div>
+          <div class="projet-texte">
+            <h3><a href="/projets/ressort.html">Ressort</a></h3>
+            <p>Application de rééducation du tendon d'Achille et de suivi sportif : séances guidées, chronos, progression et rapport pour le kiné.</p>
+            <ul class="tools"><li>React 19</li><li>TypeScript</li><li>Fastify</li><li>PostgreSQL</li></ul>
+            <p class="liens"><a class="bouton" href="/projets/ressort.html">Voir le projet<span class="sr-only"> Ressort</span></a><a href="https://ressort.rascleromain.fr" target="_blank" rel="noopener">Voir l'application<span class="sr-only"> Ressort (nouvel onglet)</span></a></p>
+          </div>
+        </article>
+        <article class="projet">
+          <div class="stage" data-stage="studio-dac"><img src="/projets/studio-dac/projets.webp" alt="Page des projets de Studio DAC" loading="lazy" /></div>
+          <div class="projet-texte">
+            <h3><a href="/projets/studio-dac.html">Studio DAC</a></h3>
+            <p>Site vitrine d'un studio d'architecture et de paysage, avec un outil d'administration pour composer les pages des projets.</p>
+            <ul class="tools"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li></ul>
+            <p class="liens"><a class="bouton" href="/projets/studio-dac.html">Voir le projet<span class="sr-only"> Studio DAC</span></a><a href="https://studiodac.humero-it.fr" target="_blank" rel="noopener">Voir l'aperçu<span class="sr-only"> Studio DAC (nouvel onglet)</span></a></p>
+          </div>
+        </article>
+        <article class="projet">
+          <div class="stage" data-stage="luch-vintage"><img src="/projets/luch-vintage/catalogue.webp" alt="Catalogue de Luch Vintage" loading="lazy" /></div>
+          <div class="projet-texte">
+            <h3><a href="/projets/luch-vintage.html">Luch Vintage</a></h3>
+            <p>Boutique en ligne de vêtements vintage, d'abord en Symfony avec paiement Stripe, puis refaite en Vue. À essayer en démonstration.</p>
+            <ul class="tools"><li>Symfony</li><li>Vue 3</li><li>MySQL</li><li>Stripe</li></ul>
+            <p class="liens"><a class="bouton" href="/projets/luch-vintage.html">Voir le projet<span class="sr-only"> Luch Vintage</span></a><a href="https://luch-vintage.fr" target="_blank" rel="noopener">Voir la démonstration<span class="sr-only"> Luch Vintage (nouvel onglet)</span></a></p>
+          </div>
+        </article>
+      </section>
+
+      <section id="parcours" class="parcours" aria-labelledby="parcours-titre">
+        <div class="parcours-texte">
+          <h2 id="parcours-titre">Mon parcours</h2>
+          <p>Je me forme au métier de Concepteur Développeur d'Applications, et je l'apprends surtout en construisant de vrais projets : pour des clients, pour moi, et pour mon examen.</p>
+          <blockquote>« Si ce n'est pas testé et en ligne, ce n'est pas fini. »</blockquote>
+        </div>
+        <ol class="frise">
+          <li><span class="annee">2025</span><p>Premier vrai projet : <strong>Luch Vintage</strong>, boutique en ligne de vêtements vintage.</p></li>
+          <li><span class="annee">2026</span><p>Formation <strong>Concepteur Développeur d'Applications</strong> et examen : <strong>Innov'Events</strong>, application complète, testée et déployée.</p></li>
+          <li><span class="annee">2026</span><p>Premier site client : <strong>Studio DAC</strong>, studio d'architecture et de paysage.</p></li>
+          <li><span class="annee">Fin 2026</span><p><strong>Ressort</strong>, et mon propre serveur pour héberger mes projets.</p></li>
+        </ol>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-titre">
+        <div class="contact-texte">
+          <h2 id="contact-titre">Un projet, une alternance ?</h2>
+          <p>Écrivez-moi : je réponds rapidement, et un premier échange ne vous engage à rien.</p>
+          <p class="liens"><a class="bouton" href="mailto:contact@rascleromain.fr">contact@rascleromain.fr</a><a href="https://github.com/RomainRas" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nouvel onglet)</span></a></p>
+        </div>
+        <div class="stage" data-stage="pile-fin"></div>
+      </section>
+    </main>
+
+    <footer class="pied"><p>© Romain Rascle</p><p><a href="#top">Revenir en haut</a></p></footer>
+    <script type="module" src="/src/3d/main.js"></script>
+  </body>
+</html>

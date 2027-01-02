@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite'
 import { resolve } from 'node:path'
 
-const pages = ['index', 'projets/innovevents', 'projets/ressort', 'projets/studio-dac', 'projets/luch-vintage']
+const pages = ['index', '3d', 'projets/innovevents', 'projets/ressort', 'projets/studio-dac', 'projets/luch-vintage']
 
 export default defineConfig({
   build: {
