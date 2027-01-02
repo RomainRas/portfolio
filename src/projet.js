@@ -1,19 +1,25 @@
-// Page d'un projet : les apparitions et la grande image qui s'ouvre avec le défilement.
-import './style.css'
+// Page d'un projet : défilement doux et apparitions.
+import './polices.css'
 import './projet.css'
-import { calme, apparaitre, guetter } from './commun.js'
+import Lenis from 'lenis'
 
-if (!calme) {
-  apparaitre('.entree > *, .fiche > div, .partie > *, .vue, .note, .suivant .texte > *', '.vue')
-  guetter()
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('anime')
+  new Lenis({ anchors: true, lerp: 0.1, autoRaf: true })
 
-  const affiche = document.querySelector('.affiche')
-  const image = affiche.querySelector('img')
-  const bouger = () => {
-    const r = affiche.getBoundingClientRect()
-    const k = Math.max(0, Math.min(1, (innerHeight - r.top) / innerHeight))
-    image.style.transform = `translate3d(0, ${(k - 0.5) * -5}%, 0) scale(${1.16 - k * 0.08})`
-  }
-  addEventListener('scroll', bouger, { passive: true })
-  bouger()
+  const guet = new IntersectionObserver(
+    es => es.forEach(e => {
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return
+      e.target.classList.add('vu')
+      guet.unobserve(e.target)
+    }),
+    { rootMargin: '0px 0px -4% 0px' },
+  )
+  document.querySelectorAll('.entree > *, .affiche > *, .fiche > div, .partie > *, .vue, .note, .suivant .texte > *').forEach(e => {
+    const rang = [...e.parentElement.children].indexOf(e)
+    e.classList.add('monte')
+    // Dans une grille, les éléments se suivent deux par deux
+    e.style.setProperty('--i', e.matches('.vue') ? rang % 2 : Math.min(rang, 5))
+    guet.observe(e)
+  })
 }

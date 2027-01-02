@@ -16,8 +16,6 @@
     "@fontsource-variable/geist": "^6.0.2",
     "@fontsource-variable/geist-mono": "^6.0.2",
     "@fontsource-variable/jetbrains-mono": "^6.0.3",
-    "@fontsource-variable/roboto-mono": "^6.0.1",
-    "@fontsource/poppins": "^6.0.0",
     "lenis": "^1.3.32",
     "three": "^0.128.0"
   }

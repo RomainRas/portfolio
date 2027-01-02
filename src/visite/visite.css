@@ -47,3 +47,25 @@ body.stack.three .lane .intro-name{justify-content:center}
 body.stack.three .lc-intro{overflow:hidden}
 body.simple .lane .lane-h b{font-size:clamp(40px,5vw,64px)}
 body.simple #laneR .lc-art img{transform:none;height:100%;object-position:50% 60%}
+
+/* les fiches des autres pièces */
+.obj[data-side="ressort"]{background:#1B1710;color:#F6E8CC}
+.obj[data-side="ressort"] .obj-num b{color:#E7B85A}
+.obj[data-side="ressort"] .obj-act .btn{color:#F6E8CC;border-color:#F6E8CC88}
+.obj[data-side="ressort"] .obj-act .btn-solid{background:#E7B85A;border-color:#E7B85A;color:#1B1710}
+.obj[data-side="dac"]{background:#F3ECE0;color:#2F281F}
+.obj[data-side="dac"] .obj-num b{color:#9A4E32}
+.obj[data-side="luch"]{background:#F7D9DF;color:#0B3D2C}
+.obj[data-side="luch"] .obj-num b{color:#0F5B41}
+.obj[data-side="luch"] .obj-act .btn{color:#0B3D2C}
+.obj[data-side="luch"] .obj-act .btn-solid{background:#0F5B41;border-color:#0F5B41;color:#fff}
+.obj .obj-k{opacity:.8}
+.menu-l button.side-contact{background:var(--accent);color:#fff}
+
+.parcours{margin:8px 0 0;display:grid;gap:18px}
+.parcours div{display:grid;grid-template-columns:110px 1fr;gap:16px}
+.parcours dt{font:500 13px/1.6 var(--f-mono);color:var(--accent)}
+.parcours dd{margin:0}
+.parcours p{margin:4px 0 0!important}
+@media (max-width:560px){.parcours div{grid-template-columns:1fr;gap:2px}}
+body.stack .obj:not(.show){opacity:0;animation:none;pointer-events:none}

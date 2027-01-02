@@ -1,7 +1,7 @@
 /* La visite : deux moitiés, le serveur et l'interface, se rejoignent puis s'ouvrent sur une pièce par projet.
    Moteur d'après « Two halves, nine rooms » d'Aayush Kumar, licence MIT (voir /LICENCE-visite.txt) :
    https://github.com/itsAayush2004/portfolio. Contenus, couleurs, bâtiment et décors : Romain Rascle. */
-import './polices.css'
+import '../polices.css'
 import './modele.css'
 import './visite.css'
 import * as BASE from 'three'
@@ -128,23 +128,21 @@ const N = STATIONS.length;
 const THEME = {
   both:    { label: 'Le hall', mur: 0xF3F1EC, lum: [0xFFF4E6, 0xFFFFFF, 0xCFCBC4, .44] },
   innov:   { label: 'Application web', mot: 'INNOV’EVENTS', mur: 0xD9291C, motif: 'points', encre: '#FFF3D6', porte: ['jaune', 0x0E1220, '#0E1220', '#FFC61A'], plinthe: 'ink', pot: 'jaune', lampe: 'jaune', lum: [0xFFE9D2, 0xFFEDE4, 0xD9291C, .46], cadres: ['bord', 'tel', 'client', 'fiche'] },
-  ressort: { label: 'Application mobile', mot: 'RESSORT', mur: 0x1B1710, motif: 'grille', encre: '#E7C37A', porte: ['ink', 0xE7C37A, '#E7C37A', '#1B1710'], plinthe: 'ink', pot: 'ink', lampe: 'sand', sol: 0x3A3227, lum: [0xFFE3B0, 0xFFF0D2, 0x1B1710, .42], cadres: [] },
-  dac:     { label: 'Site client', mot: 'STUDIO DAC', mur: 0xD8CBB6, motif: 'enduit', encre: '#4A4034', porte: ['cream', 0x8A7A63, '#4A4034', '#F3ECE0'], plinthe: 'cream', pot: 'conc', lampe: 'cream', lum: [0xFFF0DC, 0xFFFFFF, 0xC9B99F, .46], cadres: [] },
-  luch:    { label: 'Boutique en ligne', mot: 'LUCH VINTAGE', mur: 0x0F5B41, motif: 'rayures', encre: '#F7D9DF', porte: ['rose', 0x0F5B41, '#0F5B41', '#F7D9DF'], plinthe: 'rose', pot: 'rose', lampe: 'rose', lum: [0xFFE8EC, 0xFFF6F2, 0x0F5B41, .46], cadres: [] },
-  contact: { label: 'La sortie', mot: 'À VOUS ?', mur: 0xF3F1EC, encre: '#2B4BFF', porte: ['accent', 0xF3F1EC, '#0E1220', '#F3F1EC'], plinthe: 'accent', pot: 'ink', lampe: 'cream', lum: [0xFFF4E6, 0xFFFFFF, 0xCFCBC4, .44], cadres: [] }
+  ressort: { label: 'Application mobile', mot: 'RESSORT', mur: 0x1B1710, motif: 'grille', encre: '#E7C37A', porte: ['ink', 0xE7C37A, '#E7C37A', '#1B1710'], plinthe: 'ink', pot: 'ink', lampe: 'sand', sol: 0x3A3227, lum: [0xFFE3B0, 0xFFF0D2, 0x1B1710, .42], cadres: ['calendrier', 'seance', 'rapport', 'seance'] },
+  dac:     { label: 'Site client', mot: 'STUDIO DAC', mur: 0xD8CBB6, motif: 'enduit', encre: '#4A4034', porte: ['cream', 0x8A7A63, '#4A4034', '#F3ECE0'], plinthe: 'cream', pot: 'conc', lampe: 'cream', lum: [0xFFF0DC, 0xFFFFFF, 0xC9B99F, .46], cadres: ['dacProjets', 'dacFiche', 'dacBlocs', 'dacFiche'] },
+  luch:    { label: 'Boutique en ligne', mot: 'LUCH VINTAGE', mur: 0x0F5B41, motif: 'rayures', encre: '#F7D9DF', porte: ['rose', 0x0F5B41, '#0F5B41', '#F7D9DF'], plinthe: 'rose', pot: 'rose', lampe: 'rose', lum: [0xFFE8EC, 0xFFF6F2, 0x0F5B41, .46], cadres: ['luchCatalogue', 'luchTel2', 'luchArticle', 'luchTel2'] },
+  contact: { label: 'La sortie', mot: 'ON EN PARLE ?', mur: 0xF3F1EC, encre: '#2B4BFF', porte: ['accent', 0xF3F1EC, '#0E1220', '#F3F1EC'], plinthe: 'accent', pot: 'ink', lampe: 'cream', lum: [0xFFF4E6, 0xFFFFFF, 0xCFCBC4, .44], cadres: [] }
 };
 const SIDE_LABEL = {}; Object.keys(THEME).forEach(k => { SIDE_LABEL[k] = THEME[k].label; });
 const HALL = { id: 'hall', side: 'both', title: 'Quatre projets',
-  blurb: 'Chaque projet a sa pièce. La première est ouverte.', chips: [] };
+  blurb: 'Chaque projet a sa pièce. Poussez la première porte.', chips: [] };
 
 /* ══ the scroll timeline, in viewport-heights × 100 ═════════ */
 const ACT1 = 520, MERGE = 260, STEP = 110;
 const HALL_AT = ACT1 + MERGE;
-/* le nombre de pièces déjà meublées : la visite s'arrête à la dernière */
-const OUVERTES = 1;
-const TOTAL = HALL_AT + OUVERTES * STEP;
+const TOTAL = HALL_AT + N * STEP;
 const posOf = i => i < 0 ? HALL_AT : HALL_AT + (i + 1) * STEP;     // -1 is the hall
-const KEYS = [0, HALL_AT].concat(STATIONS.slice(0, OUVERTES).map(s => posOf(s.i)));
+const KEYS = [0, HALL_AT].concat(STATIONS.map(s => posOf(s.i)));
 
 const found = new Set((store.get('visite-found') || '').split(',').filter(Boolean));
 
@@ -326,16 +324,20 @@ function fitText(g, text, width, maxPx){
 }
 /* ── images: game covers, the channel avatar ── */
 const loader = new THREE.TextureLoader();
-const TEX = {}, IMG = {};
+const IMG = {};
 const IE = '/projets/innovevents/';
 const SOURCES = { site: IE + 'accueil.webp', bord: IE + 'tableau-de-bord.webp', devis: IE + 'preparation-devis.webp', client: IE + 'espace-client.webp', tel: IE + 'mobile-evenements.webp', fiche: IE + 'mobile-fiche-client.webp' };
-const ASSETS = Object.keys(SOURCES);
-loadTotal = ASSETS.length + 2;
+const P1 = Object.keys(SOURCES);
+const ailleurs = (dossier, o) => Object.keys(o).forEach(k => { SOURCES[k] = '/projets/' + dossier + '/' + o[k] + '.webp'; });
+ailleurs('ressort', { chrono: 'chrono', progres: 'progres', exercice: 'exercice', seance: 'seance-du-jour', calendrier: 'calendrier', rapport: 'rapport' });
+ailleurs('studio-dac', { dacAccueil: 'accueil', dacProjets: 'projets', dacBlocs: 'admin-blocs', dacTel: 'mobile-projets', dacFiche: 'mobile-fiche' });
+ailleurs('luch-vintage', { luchAccueil: 'accueil', luchCatalogue: 'catalogue', luchArticle: 'article', luchPanier: 'panier', luchTel: 'mobile-catalogue', luchTel2: 'mobile-article' });
+const ASSETS = Object.keys(SOURCES), ATTENTE = {};
+loadTotal = P1.length + 2;
 function loadAll(){
-  const jobs = ASSETS.map(k => new Promise(res => {
-    loader.load(SOURCES[k], t => { t.encoding = THREE.sRGBEncoding; t.anisotropy = LOW ? 2 : 8; TEX[k] = t; IMG[k] = t.image; loadedN++; progress(); res(); },
-      undefined, () => { loadedN++; progress(); res(); });
-  }));
+  const charge = k => new Promise(res => loader.load(SOURCES[k], t => { IMG[k] = t.image; (ATTENTE[k] || []).forEach(f => f()); res(); }, undefined, res));
+  const jobs = P1.map(k => charge(k).then(() => { loadedN++; progress(); }));
+  Promise.all(jobs).then(() => ASSETS.forEach(k => { if (!P1.includes(k)) charge(k); }));
   const fonts = (document.fonts && document.fonts.load
     ? Promise.all(['900 100px "Archivo Variable"', '500 20px "Geist Variable"', '500 20px "Geist Mono Variable"', '800 20px "JetBrains Mono Variable"', '400 20px "JetBrains Mono Variable"'].map(f => document.fonts.load(f))).catch(() => {})
     : Promise.resolve()).then(() => { loadedN++; progress(); });
@@ -475,7 +477,8 @@ function buildShell(){
    round parts, one-segment bevels, one accent per piece, and every
    piece grounded on its own base. No outlines, no cel bands, no gloss. */
 const FAM = { wood: 0xB07A4A, cream: 0xEFE6D2, conc: 0x9E9A92, ink: 0x2A2E3C, steel: 0x8D96A0, sand: 0xE2C98F, grass: 0x7DB55A, leaf: 0x4F8A3E, lamp: 0xFFE7B0,
-  accent: 0x2B4BFF, rouge: 0xE3291C, jaune: 0xFFC61A, bleu: 0x1F3FC4, rose: 0xF2B8C4 };
+  accent: 0x2B4BFF, rouge: 0xE3291C, jaune: 0xFFC61A, bleu: 0x1F3FC4, rose: 0xF2B8C4,
+  or: 0xE0AE5A, nuit: 0x342B20, pierre: 0xCDBB9E, tuile: 0x95503A, olive: 0x8C9A6B, eau: 0x6FB0B8, vert: 0x17704F, camel: 0xC08A55, rouille: 0xA9472F, jean: 0x4A6A94, moutarde: 0xD9A02E };
 const F2M = new Map();
 function fm(fam, tone){
   const key = fam + (tone || 'm');
@@ -548,7 +551,11 @@ function couvrir(g, img, w, h, haut){
   const k = Math.max(w / img.width, h / img.height), iw = img.width * k, ih = img.height * k;
   g.drawImage(img, (w - iw) / 2, haut ? 0 : (h - ih) / 2, iw, ih);
 }
-function imageTex(key, w, h){ const [c, g] = makeCanvas(w, h); if (IMG[key]) couvrir(g, IMG[key], w, h, true); return texFrom(c); }
+function imageTex(key, w, h){
+  const [c, g] = makeCanvas(w, h), t = texFrom(c), peindre = () => { couvrir(g, IMG[key], w, h, true); t.needsUpdate = true; };
+  if (IMG[key]) peindre(); else { g.fillStyle = '#2A2E3C'; g.fillRect(0, 0, w, h); (ATTENTE[key] = ATTENTE[key] || []).push(peindre); }
+  return t;
+}
 
 /* ── Innov'Events : une scène de spectacle, l'application en vedette ── */
 const ETATS = [['BROUILLON', '#8C8A85'], ['ENVOYÉ', '#1F3FC4'], ['ACCEPTÉ', '#1E8E4E']];
@@ -634,6 +641,16 @@ function buildInnov(i){
   });
   return g;
 }
+/* une dalle au sommet arrondi : portes, fenêtres */
+function archGeo(w, h, r, depth){
+  const k = 'a' + [w, h, r, depth].map(v => v.toFixed(3)).join(',');
+  if (GEO.has(k)) return GEO.get(k);
+  const s = new THREE.Shape();
+  s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h - r); s.quadraticCurveTo(w / 2, h, w / 2 - r, h);
+  s.lineTo(-w / 2 + r, h); s.quadraticCurveTo(-w / 2, h, -w / 2, h - r); s.lineTo(-w / 2, 0);
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: .015, bevelSize: .015, bevelSegments: 2, curveSegments: 10 });
+  g.translate(0, 0, -depth / 2); g.computeVertexNormals(); GEO.set(k, g); return g;
+}
 function rectArrondi(w, h, r){
   const s = new THREE.Shape(), x = -w / 2;
   s.moveTo(x + r, 0); s.lineTo(x + w - r, 0); s.quadraticCurveTo(x + w, 0, x + w, r); s.lineTo(x + w, h - r); s.quadraticCurveTo(x + w, h, x + w - r, h);
@@ -642,12 +659,237 @@ function rectArrondi(w, h, r){
 function telGeo(w, h, r, d){ const g = new THREE.ExtrudeGeometry(rectArrondi(w, h, r), { depth: d, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 2, curveSegments: 8 }); g.translate(0, 0, -d / 2); g.computeVertexNormals(); return g; }
 function telFace(w, h, r){ const g = new THREE.ShapeGeometry(rectArrondi(w, h, r), 8), p = g.attributes.position, uv = g.attributes.uv; for (let k = 0; k < p.count; k++) uv.setXY(k, p.getX(k) / w + .5, p.getY(k) / h); return g; }
 
-/* ── les pièces à venir : un socle qui attend son décor ── */
-function buildAttente(i){
-  const g = stand(i, 2.9); base(g, 3.4, 2.2, 'cream'); wallType(i); return g;
+/* un téléphone géant qui montre une vraie capture ; `verre` est l'écran, pour pouvoir changer sa vue */
+function telephone(par, key, x, y, z, k, ry, fam){
+  const p = new THREE.Group(); p.position.set(x, y, z); p.rotation.y = ry || 0; p.scale.setScalar(k); par.add(p);
+  mesh(p, telGeo(.98, 2.0, .15, .09), fm(fam || 'ink', 't'), 0, 0, 0);
+  const verre = new THREE.Mesh(telFace(.9, 1.92, .11), decal(imageTex(key, 540, 1152))); verre.position.set(0, .04, .062); p.add(verre);
+  p.userData.verre = verre; return p;
+}
+/* un grand écran sur deux pieds */
+function ecran(par, key, x, y, z, w, ry, fam, haut){
+  haut = haut || .5;
+  const h = w * .6, e = new THREE.Group(); e.position.set(x, y, z); e.rotation.y = ry || 0; par.add(e);
+  [-w * .3, w * .3].forEach(q => K(e, .1, haut, .1, fm('steel'), q, 0, 0, { r: .02 }));
+  K(e, w + .14, h + .14, .12, fm(fam || 'ink', 't'), 0, haut - .08, 0, { r: .04 });
+  const verre = plane(e, w, h, decal(imageTex(key, 1000, 600)), 0, haut - .01 + h / 2, .068); e.userData.verre = verre; return e;
 }
 
+/* ── Ressort : une salle d'entraînement, et l'application posée sur un vrai ressort ── */
+function haltere(par, x, y, z, k, ry){
+  const h = new THREE.Group(); h.position.set(x, y, z); h.rotation.y = ry || 0; h.scale.setScalar(k); par.add(h);
+  const axe = (r, l, m, px) => { const c = O8(h, r, r, l, m, 0, 0, 0, { seg: 16 }); c.rotation.z = Math.PI / 2; c.position.set(px, .17, 0); };
+  axe(.035, .5, fm('steel'), 0); [-1, 1].forEach(s => { axe(.17, .1, fm('ink'), s * .2); axe(.13, .08, fm('or'), s * .29); });
+}
+function kettlebell(par, x, y, z, k, fam){
+  const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(k); par.add(g);
+  mesh(g, new THREE.SphereGeometry(.24, 16, 12), fm(fam), 0, .22, 0);
+  const a = mesh(g, new THREE.TorusGeometry(.14, .035, 8, 24, Math.PI), fm(fam, 't'), 0, .42, 0); a.scale.y = 1.15;
+}
+function buildRessort(i){
+  const g = stand(i, 2.9), b = base(g, 6.0, 4.0, 'nuit');
+  K(g, 5.6, .05, 3.6, fm('ink', 't'), 0, b, 0, { r: .02 }); const sol = b + .05;
+  /* le ressort : il se tasse et se détend, le téléphone suit */
+  O8(g, 1.0, 1.06, .16, fm('or', 't'), 0, sol, .1, { seg: 40 });
+  class Helice extends THREE.Curve { getPoint(t){ const a = t * Math.PI * 2 * 5; return new THREE.Vector3(Math.cos(a) * .52, t, Math.sin(a) * .52); } }
+  const spire = new THREE.Mesh(new THREE.TubeGeometry(new Helice(), LOW ? 90 : 180, .065, 8), fm('or')); spire.position.set(0, sol + .2, .1); spire.castShadow = true; g.add(spire);
+  const plateau = new THREE.Group(); plateau.position.set(0, 0, .1); g.add(plateau);
+  O8(plateau, .78, .74, .12, fm('ink', 'f'), 0, 0, 0, { seg: 40 }); O8(plateau, .8, .8, .03, fm('or'), 0, .12, 0, { seg: 40 });
+  const centre = telephone(plateau, 'chrono', 0, .16, 0, 1.12, 0, 'steel');
+  /* l'anneau du chrono, en vrai, derrière le téléphone */
+  const anneau = new THREE.Group(); anneau.position.set(0, 1.3, -.28); plateau.add(anneau);
+  anneau.add(new THREE.Mesh(new THREE.TorusGeometry(1.42, .05, 8, 96), fm('nuit', 'f')));
+  const tour = new THREE.Mesh(new THREE.TorusGeometry(1.42, .085, 10, 120), flat(FAM.or)); tour.rotation.set(0, Math.PI, Math.PI / 2); anneau.add(tour);
+  const total = tour.geometry.index.count, SEG = 120, RAD_ = 10;
+  /* l'index du tore tourne par cercle : on le range par segment pour pouvoir le vider comme un cadran */
+  const src = tour.geometry.index.array, tri = []; for (let s = 0; s < SEG; s++) for (let r = 0; r < RAD_; r++){ const o = (r * SEG + s) * 6; for (let q = 0; q < 6; q++) tri.push(src[o + q]); }
+  tour.geometry.setIndex(tri);
+  /* les deux autres écrans, de part et d'autre */
+  const gauche = telephone(g, 'progres', -1.95, sol + .34, -.35, .98, .3, 'steel'), droite = telephone(g, 'exercice', 1.95, sol + .34, -.35, .98, -.3, 'steel');
+  [-1.95, 1.95].forEach(x => { K(g, 1.3, .34, .9, fm('ink', 'f'), x, sol, -.35, { r: .05 }); K(g, 1.32, .05, .92, fm('or'), x, sol + .2, -.35, { r: .015 }); });
+  /* le matériel */
+  K(g, 1.9, .06, .7, fm('or', 't'), -1.7, sol, 1.25, { r: .025 });
+  haltere(g, -2.15, sol + .06, 1.25, 1.15, .35); haltere(g, -1.35, sol + .06, 1.2, 1.15, -.25);
+  kettlebell(g, 1.15, sol, 1.25, 1.1, 'or'); kettlebell(g, 1.75, sol, 1.35, .9, 'ink'); kettlebell(g, 2.28, sol, 1.15, 1.25, 'steel');
+  wallType(i);
+  anim.push(t => {
+    const s = REDUCED ? 0 : Math.sin(t * 2.1), h = .56 + s * .1; spire.scale.y = h; plateau.position.y = sol + .2 + h;
+    gauche.position.y = sol + .36 + (REDUCED ? 0 : Math.sin(t * 1.2) * .03); droite.position.y = sol + .36 + (REDUCED ? 0 : Math.sin(t * 1.2 + 1.6) * .03);
+    const part = REDUCED ? .88 : 1 - (t % 12) / 12; tour.geometry.setDrawRange(0, Math.floor(total / 6 / RAD_ * part) * RAD_ * 6);
+  });
+  return g;
+}
+
+/* ── Studio DAC : la maquette d'une maison de pierre, qui se construit bloc par bloc ── */
+function olivier(par, x, y, z, k){
+  const o = new THREE.Group(); o.position.set(x, y, z); o.scale.setScalar(k); par.add(o);
+  O8(o, .05, .09, .5, fm('wood', 't'), 0, 0, 0, { seg: 7 }).rotation.z = .12;
+  [[0, .72, 0, .32], [-.24, .6, .08, .22], [.22, .64, -.06, .24], [.04, .9, .1, .2]].forEach((q, n) => mesh(o, new THREE.IcosahedronGeometry(q[3], 1), fm('olive', n % 2 ? 'f' : 'm'), q[0], q[1], q[2]));
+  return o;
+}
+function cypres(par, x, y, z, k){ const c = new THREE.Group(); c.position.set(x, y, z); c.scale.setScalar(k); par.add(c); O8(c, .03, .04, .16, fm('wood', 't'), 0, 0, 0); const m = mesh(c, new THREE.SphereGeometry(.2, 10, 10), fm('olive', 't'), 0, .78, 0); m.scale.y = 3.3; return c; }
+function toit(w, h, d){ const s = new THREE.Shape(); s.moveTo(-d / 2, 0); s.lineTo(d / 2, 0); s.lineTo(0, h); s.lineTo(-d / 2, 0); const g = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false }); g.translate(0, 0, -w / 2); g.rotateY(Math.PI / 2); g.computeVertexNormals(); return g; }
+function buildDac(i){
+  const g = stand(i, 2.9), b = base(g, 6.2, 4.0, 'cream');
+  ecran(g, 'dacAccueil', -.75, b, -1.45, 3.7, 0, 'pierre', 1.35);
+  /* la table à tréteaux et le terrain */
+  const T = b + .72;
+  K(g, 4.3, .1, 2.1, fm('wood'), -.5, T - .1, .55, { r: .03 });
+  [-2.2, 1.2].forEach(x => [-.1, 1.2].forEach(z => K(g, .1, .62, .1, fm('wood', 't'), x, b, z, { r: .02 })));
+  const m = new THREE.Group(); m.position.set(-.5, T, .55); g.add(m);
+  K(m, 3.9, .08, 1.8, fm('sand'), 0, 0, 0, { r: .03 }); K(m, 1.0, .03, .55, fm('eau'), 1.15, .07, .45, { r: .01 }); K(m, 1.16, .02, .71, fm('cream', 'f'), 1.15, .066, .45, { r: .006 });
+  /* chaque morceau de la maison tombe à sa place, comme les blocs de l'outil d'administration */
+  const blocs = [], poser = (fn, y) => { const q = new THREE.Group(); m.add(q); fn(q); blocs.push({ q, y: y || 0 }); };
+  const S = .08, P = fm('pierre'), PF = fm('pierre', 'f'), TU = fm('tuile');
+  poser(q => K(q, 1.5, .66, .8, P, -.55, S, -.25, { r: .02 }));
+  poser(q => K(q, .8, .46, .7, PF, .6, S, -.3, { r: .02 }));
+  poser(q => K(q, .62, .95, .62, PF, -1.5, S, -.3, { r: .02 }));
+  poser(q => mesh(q, toit(1.6, .26, .92), TU, -.55, S + .66, -.25));
+  poser(q => mesh(q, toit(.9, .2, .82), TU, .6, S + .46, -.3));
+  poser(q => mesh(q, new THREE.ConeGeometry(.54, .26, 4), TU, -1.5, S + 1.08, -.3).rotation.y = Math.PI / 4);
+  poser(q => { mesh(q, archGeo(.36, .5, .18, .05), fm('wood', 't'), -.55, S, .16); [-1.02, -.1].forEach(x => K(q, .18, .26, .04, fm('ink'), x, S + .24, .155, { r: .008 })); });
+  poser(q => { K(q, .5, .3, .04, fm('ink'), .6, S + .02, .06, { r: .008 }); K(q, .16, .24, .04, fm('ink'), -1.5, S + .5, .02, { r: .008 }); });
+  poser(q => { [.3, .9].forEach(x => K(q, .05, .42, .05, fm('wood', 't'), x, S, .42, { r: .01 })); K(q, .8, .05, .62, fm('wood'), .6, S + .42, .2, { r: .01 }); });
+  poser(q => olivier(q, -1.0, S, .52, .78)); poser(q => olivier(q, .2, S, .62, .56)); poser(q => { cypres(q, -1.78, S, .4, .62); cypres(q, 1.68, S, -.5, .7); cypres(q, 1.38, S, -.62, .55); });
+  /* le site sur téléphone, et les plans roulés */
+  K(g, 1.25, .5, .95, fm('pierre'), 2.3, b, -.15, { r: .05 });
+  const tel = telephone(g, 'dacTel', 2.3, b + .5, -.15, 1.1, -.26, 'pierre');
+  const plans = new THREE.Group(); plans.position.set(2.35, b, 1.2); g.add(plans); O8(plans, .2, .17, .5, fm('tuile'), 0, 0, 0, { seg: 18 });
+  [[0, 0, .1], [-.08, .05, -.14], [.08, -.04, .2]].forEach(q => { O8(plans, .05, .05, .95, fm('cream', 'f'), q[0], .12, q[1], { seg: 12 }).rotation.z = -q[2]; });
+  /* la lampe d'architecte */
+  const l = new THREE.Group(); l.position.set(-2.35, T, 1.2); g.add(l); O8(l, .13, .15, .04, fm('ink'), 0, 0, 0, { seg: 20 });
+  const b1 = K(l, .03, .8, .03, fm('ink'), 0, .03, 0, { r: .006 }); b1.rotation.z = .25; const b2 = K(l, .03, .7, .03, fm('ink'), -.2, .79, 0, { r: .006 }); b2.rotation.z = -1.05;
+  const abat = mesh(l, new THREE.ConeGeometry(.17, .22, 20, 1, true), fm('ink'), .42, 1.08, 0); abat.material = abat.material.clone(); abat.material.side = THREE.DoubleSide;
+  wallType(i);
+  anim.push(t => {
+    const u = REDUCED ? 9 : t % 15;
+    blocs.forEach((o, k) => { const e = clamp((u - k * .32) / .55, 0, 1), f = clamp((u - 13.4 - (blocs.length - k) * .06) / .5, 0, 1), v = ease(e) * (1 - ease(f)); o.q.visible = v > .01; o.q.position.y = (1 - v) * 1.5; o.q.scale.setScalar(.55 + .45 * v); });
+    tel.position.y = b + .53 + (REDUCED ? 0 : Math.sin(t * 1.2) * .025);
+  });
+  return g;
+}
+
+/* ── Luch Vintage : la boutique, son portant qui tourne et son comptoir ── */
+function vetement(par, kind, fam, fam2){
+  const v = new THREE.Group(); par.add(v);
+  const crochet = mesh(v, new THREE.TorusGeometry(.05, .011, 6, 16, Math.PI * 1.4), fm('steel'), 0, .1, 0); crochet.rotation.z = -.5; K(v, .5, .025, .03, fm('wood'), 0, .01, 0, { r: .006 });
+  const s = new THREE.Shape(), L = kind === 'robe' ? 1.18 : kind === 'manteau' ? 1.05 : .74, e = kind === 'robe' ? .2 : .29, bas = kind === 'robe' ? .36 : .28;
+  s.moveTo(-.08, 0); s.lineTo(-e, -.07); if (kind !== 'robe'){ s.lineTo(-e - .17, -.56); s.lineTo(-e - .03, -.6); s.lineTo(-e + .05, -.3); } else s.lineTo(-.17, -.42);
+  s.lineTo(-bas, -L); s.lineTo(bas, -L);
+  if (kind !== 'robe'){ s.lineTo(e - .05, -.3); s.lineTo(e + .03, -.6); s.lineTo(e + .17, -.56); } else s.lineTo(.17, -.42); s.lineTo(e, -.07); s.lineTo(.08, 0); s.quadraticCurveTo(0, -.11, -.08, 0);
+  const g = new THREE.ExtrudeGeometry(s, { depth: .09, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 2, curveSegments: 6 }); g.translate(0, 0, -.045);
+  mesh(v, g, fm(fam), 0, 0, 0);
+  [1, -1].forEach(c => { if (kind === 'robe') K(v, .36, .06, .02, fm(fam2), 0, -.44, c * .075, { r: .006 });
+    else { K(v, .03, L - .14, .02, fm(fam2), 0, -L + .02, c * .07, { r: .005 }); [-.14, .14].forEach(x => K(v, .13, .11, .02, fm(fam2), x, -L + .16, c * .07, { r: .006 })); } });
+  return v;
+}
+function sac(par, x, y, z, k, fam){ const s = new THREE.Group(); s.position.set(x, y, z); s.scale.setScalar(k); s.rotation.y = x; par.add(s); K(s, .5, .6, .24, fm(fam), 0, 0, 0, { r: .015 }); K(s, .5, .07, .245, fm(fam, 't'), 0, .44, 0, { r: .006 }); [.1, -.1].forEach(q => mesh(s, new THREE.TorusGeometry(.1, .013, 6, 16, Math.PI), fm('cream'), 0, .6, q)); }
+function buildLuch(i){
+  const g = stand(i, 2.9), b = base(g, 6.2, 4.0, 'rose');
+  O8(g, 1.55, 1.55, .05, fm('vert'), -1.2, b, .45, { seg: 48 }); O8(g, 1.36, 1.36, .03, fm('rose', 'f'), -1.2, b + .05, .45, { seg: 48 });
+  /* la vitrine : le vrai site */
+  const vue = ecran(g, 'luchAccueil', -.35, b, -1.5, 3.9, 0, 'vert', 1.05), vues = ['luchAccueil', 'luchCatalogue', 'luchArticle', 'luchPanier'].map(k => imageTex(k, 1000, 600));
+  /* le portant rond */
+  const P = new THREE.Group(); P.position.set(-1.2, b + .08, .45); g.add(P);
+  O8(P, .36, .4, .06, fm('or', 't'), 0, 0, 0, { seg: 28 }); O8(P, .035, .035, 1.72, fm('or'), 0, .06, 0, { seg: 14 });
+  const R_ = new THREE.Group(); R_.position.y = 1.64; P.add(R_); const c = mesh(R_, new THREE.TorusGeometry(.92, .026, 8, 64), fm('or'), 0, 0, 0); c.rotation.x = Math.PI / 2;
+  [0, 1, 2].forEach(k => { const q = O8(R_, .016, .016, 1.84, fm('or'), 0, 0, 0, { seg: 8 }); q.rotation.set(Math.PI / 2, 0, k * Math.PI / 3); q.position.set(-Math.sin(k * Math.PI / 3) * -.92, 0, -Math.cos(k * Math.PI / 3) * .92); q.visible = false; K(R_, 1.84, .03, .03, fm('or'), 0, -.015, 0, { ry: k * Math.PI / 3, r: .008 }); });
+  const habits = [['manteau', 'camel', 'ink'], ['robe', 'vert', 'or'], ['chemise', 'cream', 'rouille'], ['manteau', 'rouille', 'cream'], ['chemise', 'jean', 'cream'], ['robe', 'moutarde', 'vert'], ['manteau', 'ink', 'or'], ['chemise', 'rose', 'vert'], ['robe', 'rouille', 'cream'], ['chemise', 'camel', 'ink']].map((q, k) => {
+    const a = k / 10 * Math.PI * 2, h = new THREE.Group(); h.position.set(Math.cos(a) * .92, -.12, Math.sin(a) * .92); h.rotation.y = -a; R_.add(h); return vetement(h, q[0], q[1], q[2]); });
+  /* le comptoir, la caisse, les boîtes */
+  K(g, 1.9, .86, .72, fm('vert'), 1.72, b, -.2, { r: .05 }); K(g, 2.0, .08, .82, fm('cream', 'f'), 1.72, b + .86, -.2, { r: .025 }); [-.6, -.2, .2, .6].forEach(x => K(g, .04, .66, .02, fm('or'), 1.72 + x, b + .1, .165, { r: .006 }));
+  const tel = telephone(g, 'luchTel', 2.12, b + .94, -.25, .82, -.24, 'vert');
+  [[.34, .2, 'rose'], [.28, .17, 'cream'], [.22, .15, 'rouille']].reduce((y, q) => { O8(g, q[0], q[0], q[1], fm(q[2]), 1.2, y, -.2, { seg: 28 }); O8(g, q[0] + .02, q[0] + .02, .05, fm(q[2], 't'), 1.2, y + q[1] - .03, -.2, { seg: 28 }); return y + q[1] + .02; }, b + .94);
+  sac(g, 1.0, b, 1.15, 1.05, 'cream'); sac(g, 1.55, b, 1.3, .8, 'vert'); sac(g, 2.2, b, 1.05, 1.15, 'rouille');
+  wallType(i);
+  let n = 0;
+  anim.push(t => {
+    R_.rotation.y = REDUCED ? .2 : t * .32; if (!REDUCED) habits.forEach((h, k) => { h.rotation.z = Math.sin(t * 1.7 + k) * .035; });
+    const v = Math.floor(t / 3.4) % vues.length; if (v !== n){ n = v; vue.userData.verre.material.map = vues[v]; }
+    tel.position.y = b + .96 + (REDUCED ? 0 : Math.sin(t * 1.3) * .02);
+  });
+  return g;
+}
+
+/* deux timbres à côté de la lettre : m'écrire, et voir le code */
+const SOCIALS = [
+  { n: '01', k: 'Courriel', mono: '@', name: 'Écrivez-moi', h: 'contact@rascleromain.fr', url: 'mailto:contact@rascleromain.fr', bg: '#2B4BFF', fg: '#FFFFFF', ac: '#FFD23F', rz: -.05 },
+  { n: '02', k: 'Code', mono: 'GH', name: 'GitHub', h: '@RomainRas', url: 'https://github.com/RomainRas', bg: '#0E1220', fg: '#FFFFFF', ac: '#FFFFFF', rz: .045 }
+];
+function stampTex(so){
+  const W = 500, H = 620, [c, g] = makeCanvas(W, H), r = 9, step = 25;
+  g.fillStyle = '#FFFDF8'; g.fillRect(0, 0, W, H);
+  /* bite the perforations out of the paper edge */
+  g.globalCompositeOperation = 'destination-out';
+  for (let x = 0; x <= W; x += step){ g.beginPath(); g.arc(x, 0, r, 0, Math.PI * 2); g.arc(x, H, r, 0, Math.PI * 2); g.fill(); }
+  for (let y = 0; y <= H; y += step){ g.beginPath(); g.arc(0, y, r, 0, Math.PI * 2); g.arc(W, y, r, 0, Math.PI * 2); g.fill(); }
+  g.globalCompositeOperation = 'source-over';
+  const m = 26; g.fillStyle = so.bg; g.fillRect(m, m, W - 2 * m, H - 2 * m);
+  if (so.bg === '#FFFFFF'){ g.strokeStyle = so.ac; g.lineWidth = 6; g.strokeRect(m + 3, m + 3, W - 2 * m - 6, H - 2 * m - 6); }
+  g.fillStyle = so.fg; g.font = '600 24px "JetBrains Mono Variable", ui-monospace, monospace'; g.textBaseline = 'top';
+  g.fillText(('N° ' + so.n + ' · ' + so.k).toUpperCase(), m + 26, m + 26); g.textAlign = 'right'; g.fillText('↗', W - m - 26, m + 22); g.textAlign = 'left';
+  g.fillStyle = so.ac; g.textBaseline = 'alphabetic'; posterFont(g, 250); g.fillText(so.mono, m + 18, m + 330);
+  g.fillStyle = so.fg; posterFont(g, 62); g.fillText(so.name.toUpperCase(), m + 26, H - m - 74);
+  g.globalAlpha = .72; g.font = '500 24px "JetBrains Mono Variable", ui-monospace, monospace'; g.fillText(so.h, m + 28, H - m - 32); g.globalAlpha = 1;
+  return texFrom(c);
+}
 const STAMPS = [];
+/* ── la sortie : une grande lettre qui sort de son enveloppe ── */
+function letterTex(){
+  const [c, g] = makeCanvas(900, 640);
+  g.fillStyle = HEX.paper; g.fillRect(0, 0, 900, 640);
+  g.fillStyle = HEX.bleu; g.fillRect(0, 0, 900, 14);
+  g.fillStyle = HEX.black; posterFont(g, 112); g.fillText('UN PROJET ?', 50, 128);
+  g.fillStyle = HEX.bleu; g.fillText('UNE ALTERNANCE ?', 50, 228);
+  g.font = '500 30px "Geist Mono Variable", monospace'; g.fillStyle = '#5C5B58'; g.fillText('ÉCRIVEZ-MOI — ROMAIN', 54, 284);
+  return texFrom(c);
+}
+function buildContact(i){
+  const f = frameOf(i), W = 4.8, Hh = 3.0, y0 = .7; f.userData.dist = 2.2; f.userData.wall = true;
+  /* the flap lies open against the wall, the body is a soft slab, the letter rises out between them */
+  const tri = (pts, d) => { const s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(p => s.lineTo(p[0], p[1])); s.lineTo(pts[0][0], pts[0][1]);
+    const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 2 }); g.computeVertexNormals(); return g; };
+  mesh(f, tri([[-W / 2 + .02, 0], [W / 2 - .02, 0], [0, Hh * .52]], .04), fm('accent', 't'), 0, y0 + Hh - .02, .015);
+  const letter = new THREE.Group(); f.add(letter);
+  K(letter, W - .5, Hh - .3, .04, fm('cream', 'f'), 0, y0 + .1, .1, { r: .015 });
+  const lh = Hh - .42; plane(letter, lh * 900 / 640, lh, decal(letterTex()), 0, y0 + .1 + (Hh - .3) / 2, .125);
+  K(f, W, Hh, .2, fm('cream'), 0, y0, .1, { r: .06 });
+  mesh(f, tri([[-W / 2 + .06, .06], [-W / 2 + .06, Hh - .08], [-.15, Hh * .46]], .03), fm('cream', 'f'), 0, y0, .2);
+  mesh(f, tri([[W / 2 - .06, .06], [W / 2 - .06, Hh - .08], [.15, Hh * .46]], .03), fm('cream', 'f'), 0, y0, .2);
+  mesh(f, tri([[-W / 2 + .1, .04], [W / 2 - .1, .04], [0, Hh * .42]], .035), fm('accent'), 0, y0, .21);
+  const seal = O8(f, .3, .3, .06, fm('ink'), 0, 0, 0, { seg: 24 }); seal.rotation.x = Math.PI / 2; seal.position.set(0, y0 + Hh * .42, .27);
+  const face = new THREE.Mesh(new THREE.CircleGeometry(.27, 32), decal(badgeTex('@', HEX.black, HEX.paper), { transparent: true }));
+  face.position.set(0, y0 + Hh * .42, .305); f.add(face);
+  /* a paper plane circles the room */
+  const pl = new THREE.Group(); world.add(pl);
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, .5, -.3, 0, -.3, 0, .05, -.15, 0, 0, .5, 0, .05, -.15, .3, 0, -.3], 3));
+  pg.computeVertexNormals();
+  pl.add(new THREE.Mesh(pg, new THREE.MeshPhongMaterial({ color: lin(C.paper), emissive: lin(C.paper).multiplyScalar(.32), side: THREE.DoubleSide, flatShading: true, shininess: 0, specular: 0x000000 })));
+  /* the socials, stuck on the wall either side of the letter; each one opens its page */
+  const shTex = gradTex([[0, 'rgba(0,0,0,.28)'], [.6, 'rgba(0,0,0,.12)'], [1, 'rgba(0,0,0,0)']], 128, 128, true);
+  SOCIALS.forEach((so, k) => {
+    const sx = (k ? 1 : -1) * 3.5, sy = 2.3, sw = 1.5, shh = sw * 620 / 500;
+    const grp = new THREE.Group(); grp.position.set(sx, sy, .02); grp.rotation.z = so.rz; f.add(grp);
+    const sh = plane(grp, sw * 1.25, shh * 1.2, new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), .04, -.08, 0);
+    const face = plane(grp, sw, shh, decal(stampTex(so), { transparent: true }), 0, 0, .01);
+    /* desktop: two either side of the letter; phone: one row above it */
+    face.userData = { url: so.url, name: so.name, grp, want: 1, sc: 1, wide: V3(sx, sy, so.rz), narrow: V3((k - .5) * 1.9, 5.9, so.rz * .6) }; STAMPS.push(face);
+  });
+  anim.push((t, dt) => STAMPS.forEach(m => { const u = m.userData; u.sc += (u.want - u.sc) * (1 - Math.exp(-(dt || .016) * 12)); u.grp.scale.setScalar(u.sc * (STACK ? .9 : 1)); u.grp.position.z = .02 + (u.sc - 1) * 2; }));
+  const rm = ROOMS[i], at = new THREE.Vector3(); f.getWorldPosition(at);
+  wallType(i);
+  let rise = 0;
+  anim.push((t, dt) => {
+    const u = REDUCED ? 0 : t * .5;
+    pl.position.set(rm.cx + Math.sin(u) * 3, 3.2 + Math.sin(u * 2) * .3, rm.cz + Math.cos(u) * 1.6 + rm.n.z * 3);
+    pl.rotation.set(0, u + Math.PI / 2, Math.sin(u * 2) * .3);
+    const want = REDUCED ? 1 : 1 - smooth(12, 19, camera.position.distanceTo(at));
+    rise += (want - rise) * (1 - Math.exp(-(dt || .016) * 3));
+    letter.position.y = rise * 1.45 + Math.sin(t * 1.2) * .03 * rise;
+  });
+  return f;
+}
+
 
 /* ══ gates: one rounded portal per doorway, in the colour of the room it opens on,
    with a thin accent line inside and the room's number on a round badge ══ */
@@ -749,10 +991,16 @@ function dressRoom(i){
   [[-hw, dx - DW / 2 - .4], [dx + DW / 2 + .4, hw]].forEach(sp => { if (sp[1] - sp[0] > .1) K(D, sp[1] - sp[0], .2, .06, sk, (sp[0] + sp[1]) / 2, 0, dep - .03, { r: .01 }); });
   plant(D, -hw + .6, .6, i % 3, th.pot, 1.05);
   plant(D, hw - .6, .6, (i + 1) % 3, th.pot, .92);
+  /* la porte vers la pièce suivante s'ouvre dans un mur de côté : rien devant elle */
+  const so = DOORS[i + 1] ? D.worldToLocal(V3(DOORS[i + 1].x, 0, DOORS[i + 1].z)) : null;
+  const libre = (s, z, l) => !so || Math.sign(so.x) !== s || Math.abs(so.z - z) > DW / 2 + .5 + l / 2;
   /* de vraies captures du projet, encadrées sur les murs de côté */
-  (th.cadres || []).forEach((c, k) => { const s = k < 2 ? -1 : 1, tel = c === 'fiche' || c === 'tel', w = tel ? 1.15 : 2.5, h = tel ? 2.0 : 1.56;
-    framed(D, s * (hw - .02), 3.5, 2.5 + (k % 2) * 2.9, -s * Math.PI / 2, imageTex(c, tel ? 400 : 800, tel ? 696 : 500), w, h, 'ink'); });
-  floorLamp(D, hw - .6, 6.9, th.lampe);
+  (th.cadres || []).forEach((c, k) => { const s = k < 2 ? -1 : 1, tel = /^(fiche|tel|calendrier|seance|rapport|dacFiche|luchTel2)$/.test(c), w = tel ? 1.15 : 2.5, h = tel ? 2.0 : 1.56;
+    if (libre(s, 2.5 + (k % 2) * 2.9, w)) framed(D, s * (hw - .02), 3.5, 2.5 + (k % 2) * 2.9, -s * Math.PI / 2, imageTex(c, tel ? 400 : 800, tel ? 696 : 500), w, h, 'ink'); });
+  floorLamp(D, (so && so.x > 0 ? -1 : 1) * (hw - .6), 7.6, th.lampe);
+  if (rm.side === 'ressort') [1.9, 2.75].forEach((z, k) => { for (let d = 0; d < 3; d++) haltere(D, -hw + .55, d * .36, z + .04 * d, 1.1, Math.PI / 2 + k * .1); });
+  if (rm.side === 'dac') [0, 1, 2].forEach(k => K(D, .9 - k * .2, .3, .9 - k * .2, fm('pierre', k % 2 ? 'f' : 'm'), -hw + .7, k * .3, 2.1, { r: .03 }));
+  if (rm.side === 'luch') [[.9, 0, 1.0], [.7, .45, .75]].forEach((q, k) => { K(D, .7, .42, q[0], fm(k ? 'rouille' : 'camel'), -hw + .6, q[1], 2.2, { r: .04 }); [-.2, .2].forEach(z => K(D, .72, .43, .06, fm('wood', 't'), -hw + .6, q[1], 2.2 + z, { r: .008 })); });
   if (rm.side === 'innov'){
     /* les caisses du régisseur, le long du mur */
     [[-hw + .62, 2.1, 1.0, .8, .9], [-hw + .62, 3.25, .9, .6, .8], [-hw + .6, 2.15, .7, .5, .6, .8]].forEach(c => {
@@ -1193,10 +1441,10 @@ function fillObj(s, i){
   const btn = (labelTxt, cls, attrs) => { const b = document.createElement(attrs && attrs.href ? 'a' : 'button'); b.className = 'btn btn-sm ' + (cls || ''); b.innerHTML = labelTxt;
     if (b.tagName === 'BUTTON') b.type = 'button'; Object.keys(attrs || {}).forEach(k => b.setAttribute(k, attrs[k])); act.appendChild(b); return b; };
   if (i < 0){ btn('Entrer ↓', 'btn-solid', { 'data-next': '' }); return; }
-  if (first0(s)) btn(esc(first0(s).textContent), '', { href: first0(s).href, target: '_blank', rel: 'noopener' });
-  btn('Découvrir', 'btn-solid', { 'data-inspect': s.id });
+  if (first0(s)) btn(esc(first0(s).textContent), '', Object.assign({ href: first0(s).href }, first0(s).target ? { target: '_blank', rel: 'noopener' } : {}));
+  btn(s.id === 'contact' ? 'Mon parcours' : 'Découvrir', 'btn-solid', { 'data-inspect': s.id });
 }
-const first0 = s => s.id === 'contact' ? null : $('.st-go a', s.el);
+const first0 = s => $('.st-go a', s.el);
 function replayObj(){
   $$('.obj-chips span, .obj-act > *', obj).forEach((el, n) => el.style.setProperty('--i', n + 1));
   obj.classList.remove('enter'); void obj.offsetWidth; obj.classList.add('enter');
@@ -1237,9 +1485,9 @@ function markHere(i){ $$('#ticks button[data-i]').forEach(b => b.classList.toggl
 
 function buildTrack(){
   const box = $('#ticks');
-  STATIONS.slice(0, OUVERTES).forEach((s, i) => {
+  STATIONS.forEach((s, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
-    b.style.left = (100 * posOf(i) / TOTAL - (i === OUVERTES - 1 ? 1.2 : 0)) + '%';
+    b.style.left = (100 * posOf(i) / TOTAL - (i === N - 1 ? 1.2 : 0)) + '%';
     b.setAttribute('aria-label', 'Aller à ' + s.title); b.dataset.t = s.title;
     b.addEventListener('click', () => travel(posOf(i)));
     box.appendChild(b);
@@ -1257,8 +1505,8 @@ $('.player').addEventListener('click', e => { e.preventDefault(); travel(0); });
 function openMenu(){
   const l = $('#menuL'); l.innerHTML = '';
   [{ title: 'Le début', side: 'both', p: 0 }, { title: 'Le hall', side: 'both', p: HALL_AT }].concat(STATIONS.map(s => ({ title: s.title, side: s.side, p: posOf(s.i), i: s.i }))).forEach((s, k) => {
-    const li = document.createElement('li'), b = document.createElement('button'), ferme = s.i >= OUVERTES; b.type = 'button'; b.disabled = ferme;
-    b.innerHTML = '<span class="n">' + String(k).padStart(2, '0') + '</span><span class="t">' + esc(s.title) + '</span><span class="s">' + (ferme ? 'Bientôt' : s.i >= 0 ? SIDE_LABEL[s.side] : '') + '</span>';
+    const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = '<span class="n">' + String(k).padStart(2, '0') + '</span><span class="t">' + esc(s.title) + '</span><span class="s">' + (s.i >= 0 ? SIDE_LABEL[s.side] : '') + '</span>';
     b.addEventListener('click', () => travel(s.p));
     b.classList.add('side-' + s.side); li.style.setProperty('--i', k);
     if (s.i >= 0 && hereOf(pTarget) === s.i) b.classList.add('here');
@@ -1286,7 +1534,7 @@ addEventListener('keydown', e => {
   else if (k === 'arrowleft' || k === 'a'){ e.preventDefault(); stepTo(-1); }
   else if (k === 'e'){ const h = hereOf(pTarget); if (h >= 0) inspect(STATIONS[h].id); }
   else if (k === 'm') openMenu();
-  else if (+k >= 1 && +k <= OUVERTES) travel(posOf(+k - 1));
+  else if (+k >= 1 && +k <= N) travel(posOf(+k - 1));
 });
 const _dir = V3(0, 0, 0);
 
@@ -1325,17 +1573,15 @@ addEventListener('click', e => {
   if (openLayer || overUI(e.target) || pNow < HALL_AT - 30) return;
   if (e.target.closest('a,button')) return;
   const sm = stampAt(e.clientX, e.clientY);
-  if (sm){ window.open(sm.userData.url, '_blank', 'noopener'); return; }
+  if (sm){ if (sm.userData.url.startsWith('mailto:')) location.href = sm.userData.url; else window.open(sm.userData.url, '_blank', 'noopener'); return; }
   const i = hitAt(e.clientX, e.clientY);
   if (i < 0) return;
-  if (i >= OUVERTES) return;
   if (hereOf(pTarget) === i) inspect(STATIONS[i].id); else travel(posOf(i));
 });
 $$('.lc[data-go]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
   const s = STATIONS.find(x => x.id === a.dataset.go);
-  if (!s) return;
-  if (s.i < OUVERTES) travel(posOf(s.i)); else toast('Bientôt', 'Cette pièce est en travaux.');
+  if (s) travel(posOf(s.i));
 }));
 
 /* ══ the loop ═══════════════════════════════════════════════ */
@@ -1374,12 +1620,13 @@ addEventListener('resize', () => {
 history.scrollRestoration = 'manual';
 loadAll().then(() => {
   buildLights(); buildShell();
-  STATIONS.forEach((s, i) => { PIECE[i] = s.id === 'innov' ? buildInnov(i) : buildAttente(i); });
+  const DECORS = { innov: buildInnov, ressort: buildRessort, dac: buildDac, luch: buildLuch, contact: buildContact };
+  STATIONS.forEach((s, i) => { PIECE[i] = DECORS[s.id](i); });
   buildHits(); buildGates(); ROOMS.forEach((r, i) => dressRoom(i)); buildAtmosphere(); buildTrack();
   layout(); buildPoses();
   const want = location.hash.replace('#st-', '').replace('#', '');
   const s = STATIONS.find(x => x.id === want);
-  if (s && s.i < OUVERTES){ pTarget = pNow = posOf(s.i); scrollTo(0, pTarget / 100 * VH); }
+  if (s){ pTarget = pNow = posOf(s.i); scrollTo(0, pTarget / 100 * VH); }
   else { scrollTo(0, 0); readScroll(); pNow = pTarget; }
   loadedN = loadTotal; progress();
   running = true; requestAnimationFrame(frame);
